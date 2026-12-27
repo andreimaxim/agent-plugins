@@ -1,24 +1,57 @@
 # Agent Kit
 
-Agent Kit gives Claude Code, Antigravity and Amp the same skills and agents. One release contains the instructions and the platform code that runs them. [Install or update Agent Kit](INSTALL.md).
+Agent Kit is a Claude Code plugin for planning and building features, explaining code, writing for people or models, and designing AI evals.
 
-For example, ask “Review the current diff against the approved plan.” The main agent reads the change, selects the review criteria and gives each reviewer one independent brief. It checks the findings against the code before reporting them. A code review can run five subagents and incur model charges.
+## Skills and subagents
 
-| Task | Skills |
-| --- | --- |
-| Plan and ship a change | `workflow`, `shaping`, `proving-changes`, `reviewing-changes` |
-| Explain code and write for people | `explaining-code`, `naming-things`, `plain-writing` |
-| Design skills, agents and evals | `building-skills`, `building-agents`, `writing-prompts`, `generating-scenarios` |
+The table includes two proposed changes. The [released Claude plugin](plugins/claude/agent-kit/skills) uses `workflow` in place of `orchestrating` and does not yet include `uncovering-blind-spots`.
 
-The implementer changes code and tests. The prover independently checks behavior. The reviewer challenges a plan or change. The writer edits the plan and drafts the final brief. They work under the host's permissions. Claude Code loads them as plugin agents from `agents/`, and the caller decides when to start them.
+| Task | Description | Skills |
+| :- | :- | :- |
+| [Plan and build](src/README.md#plan-and-build) | Shape a raw idea into a bounded plan, then implement it | `orchestrating`, `shaping`, `proving-changes`, `reviewing-changes`, `uncovering-blind-spots` |
+| [Write for people](src/README.md#write-for-people) | Explain code, choose names, and write plain prose for people to read | `explaining-code`, `naming-things`, `plain-writing` |
+| [Write for models](src/README.md#write-for-models) | Write and revise skills, system prompts, and other model instructions | `building-skills`, `building-agents`, `writing-prompts` |
+| [Measure and improve](src/README.md#measure-and-improve) | Build evals that find where an AI system falls short and show whether changes help | `generating-scenarios` |
 
-## Develop in `src/`
+The [plugin README](src/README.md) describes the skills and subagents. Claude loads a skill when a request matches its description, and you can also invoke one directly as `/agent-kit:<skill>`.
 
-Use Node 24 and npm. Run `npm ci` and `npm run check` to rebuild the packages, typecheck, run the offline tests and validate the Claude marketplace and plugin. With `agy`, Git, Bash and `jq` installed, run `bash src/build/install.test.sh` to test Claude and Antigravity installation in a disposable home. No model account is required for these checks.
+## Install
 
-Edit skills under `src/skills/` and roles under `src/agents/`. The generators in `src/build/` resolve `{{skill:name}}` and `{{agent:name}}` to each client's names. In Claude Code, the caller launches the reviewers in parallel and gives each the absolute path to its review profile. In Antigravity and Amp, the caller writes each brief with the profile's contents. Antigravity starts one native reviewer subagent per brief. Amp exposes one tool per role and rejects calls from mismatched skill releases.
+For Claude Desktop sync, Antigravity or Amp, see [Install or update Agent Kit](INSTALL.md). For Claude Code in the terminal only, run:
 
-The [eval harness](src/evals/README.md) builds a temporary Claude package from source. Use `npm run evals -- --help` to list available suites. Sampling and model grading cost money.
+```bash
+claude plugin marketplace add andreimaxim/agent-kit
+claude plugin install agent-kit@andreimaxim
+```
+
+Inside a Claude Code session, run these instead:
+
+```
+/plugin marketplace add andreimaxim/agent-kit
+/plugin install agent-kit@andreimaxim
+```
+
+It's recommended to turn on auto-update, which is off by default for marketplaces outside Anthropic's own. To turn it on, run `/plugin` in a Claude Code session, open the **Marketplaces** tab, select `andreimaxim`, and choose **Enable auto-update**.
+
+## Develop
+
+Edit skills under `src/skills/` and roles under `src/agents/`. Use Node 24 and npm to rebuild the packages, typecheck, run the offline tests and validate the Claude marketplace and plugin:
+
+```bash
+npm ci
+npm run check
+```
+
+With `agy`, Git, Bash and `jq` installed, run `bash src/build/install.test.sh` to test Claude and Antigravity installation in a disposable home. No model account is required for these checks.
+
+See [src/evals/README.md](src/evals/README.md) for the evaluation harness and methodology. Sampling and model grading cost money.
+
+To try local edits, install the plugin from your checkout after rebuilding it:
+
+```bash
+claude plugin marketplace add ./
+claude plugin install agent-kit@andreimaxim
+```
 
 ## Release from `main`
 
@@ -29,9 +62,3 @@ Keep generated `plugins/` and `.claude-plugin/marketplace.json` out of ordinary 
 3. Review the generated files together. Merge only while the PR is current with `main`. CI checks the committed packages against a fresh build before tagging the release `vX.Y.Z` on `main`.
 
 Claude can sync the marketplace after publication. Antigravity and Amp update on request. Each client reports its own active version. Publishing a Git tag does not update every device.
-
-## Sources and license
-
-The workflow draws on [Shape Up](https://basecamp.com/shapeup), [pstack](https://github.com/cursor/plugins/tree/main/pstack), Bryan Cantrill's [Execution in the Kingdom of Agents](https://speakerdeck.com/bcantrill/execution-in-the-kingdom-of-agents-reflections-on-abstraction-and-complexity) and Boris Tane's [Outcome driven development](https://outcomedrivendevelopment.com/). Verification draws on Amp's [proving-changes](https://github.com/ampcode/official-plugins/blob/main/skills/proving-changes/SKILL.md) and Brendan Gregg's benchmarking checklist. Scenario generation draws on [Shreya Shankar and Hamel Husain's guide](https://hamel.dev/blog/posts/evals-faq/what-is-the-best-approach-for-generating-synthetic-data.html) and [course materials](https://github.com/ai-evals-course/evals-skills/tree/main/skills/generate-synthetic-data).
-
-The writing skills draw on HumanLayer's `show-me`, Amp's `explaining-code`, Koleman Nix's “How to name things,” and Lauren Tan's `reframe`. `plain-writing` adapts Shreya Shankar's “Five Principles for Generating Readable AI Text in Bulk” and the rules from `docwriter-org/plain-writing-skill`. The MIT [license](LICENSE) covers the original material and adapted writing rules, excluding the article and transcribed figures.
