@@ -55,10 +55,8 @@ claude plugin install agent-kit@andreimaxim
 
 ## Release from `main`
 
-Keep generated `plugins/` and `.claude-plugin/marketplace.json` out of ordinary source commits. They hold the most recent release. `npm run build` replaces the entire `plugins/` directory. CI builds and tests source changes even when the committed release stays unchanged.
+Keep generated `plugins/` and `.claude-plugin/marketplace.json` out of ordinary source commits. They hold the most recent release. `npm run build` replaces the entire `plugins/` directory.
 
-1. In GitHub **Settings > Actions > General**, enable **Allow GitHub Actions to create and approve pull requests** if you want automatic PR creation. The workflow never approves or merges a PR.
-2. In **Actions > Agent Kit**, select **Run workflow** on `main`. Select patch, minor or major. The workflow checks the new version, pushes a temporary `release/vX.Y.Z` branch and opens one PR. If repository policy blocks PR creation, use the comparison link in the workflow summary to open it yourself.
-3. Review the generated files together. Merge only while the PR is current with `main`. CI checks the committed packages against a fresh build before tagging the release `vX.Y.Z` on `main`.
+For a release, bump the package version, run `npm run check` and review the generated files. Commit them with `package.json` and `package-lock.json`. Tag the release commit on `main` as `vX.Y.Z` and push the tag.
 
 Claude can sync the marketplace after publication. Antigravity and Amp update on request. Each client reports its own active version. Publishing a Git tag does not update every device.
