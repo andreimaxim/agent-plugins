@@ -17,7 +17,7 @@ The [plugin README](plugins/claude/agent-kit/README.md) describes the skills and
 
 ## Install
 
-For Claude Desktop sync or Antigravity, see [Install or update Agent Kit](INSTALL.md). For Claude Code in the terminal only, run:
+To install Claude Code's plugin from the terminal, run:
 
 ```bash
 claude plugin marketplace add andreimaxim/agent-kit
