@@ -20,14 +20,14 @@ The [plugin README](plugins/agent-kit/README.md) describes the skills and subage
 To install Claude Code's plugin from the terminal, run:
 
 ```bash
-claude plugin marketplace add andreimaxim/agent-kit
+claude plugin marketplace add andreimaxim/claude-plugins
 claude plugin install agent-kit@andreimaxim
 ```
 
 Inside a Claude Code session, run these instead:
 
 ```
-/plugin marketplace add andreimaxim/agent-kit
+/plugin marketplace add andreimaxim/claude-plugins
 /plugin install agent-kit@andreimaxim
 ```
 
