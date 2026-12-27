@@ -4,16 +4,16 @@ Agent Kit is a Claude Code plugin for planning and building features, explaining
 
 ## Skills and subagents
 
-The table includes two proposed changes. The [released Claude plugin](plugins/claude/agent-kit/skills) uses `workflow` in place of `orchestrating` and does not yet include `uncovering-blind-spots`.
+The table includes two proposed changes. The [released Claude plugin](plugins/agent-kit/skills) uses `workflow` in place of `orchestrating` and does not yet include `uncovering-blind-spots`.
 
 | Task | Description | Skills |
 | :- | :- | :- |
-| [Plan and build](plugins/claude/agent-kit/README.md#plan-and-build) | Shape a raw idea into a bounded plan, then implement it | `orchestrating`, `shaping`, `proving-changes`, `reviewing-changes`, `uncovering-blind-spots` |
-| [Write for people](plugins/claude/agent-kit/README.md#write-for-people) | Explain code, choose names, and write plain prose for people to read | `explaining-code`, `naming-things`, `plain-writing` |
-| [Write for models](plugins/claude/agent-kit/README.md#write-for-models) | Write and revise skills, system prompts, and other model instructions | `building-skills`, `building-agents`, `writing-prompts` |
-| [Measure and improve](plugins/claude/agent-kit/README.md#measure-and-improve) | Build evals that find where an AI system falls short and show whether changes help | `generating-scenarios` |
+| [Plan and build](plugins/agent-kit/README.md#plan-and-build) | Shape a raw idea into a bounded plan, then implement it | `orchestrating`, `shaping`, `proving-changes`, `reviewing-changes`, `uncovering-blind-spots` |
+| [Write for people](plugins/agent-kit/README.md#write-for-people) | Explain code, choose names, and write plain prose for people to read | `explaining-code`, `naming-things`, `plain-writing` |
+| [Write for models](plugins/agent-kit/README.md#write-for-models) | Write and revise skills, system prompts, and other model instructions | `building-skills`, `building-agents`, `writing-prompts` |
+| [Measure and improve](plugins/agent-kit/README.md#measure-and-improve) | Build evals that find where an AI system falls short and show whether changes help | `generating-scenarios` |
 
-The [plugin README](plugins/claude/agent-kit/README.md) describes the skills and subagents. Claude loads a skill when a request matches its description, and you can also invoke one directly as `/agent-kit:<skill>`.
+The [plugin README](plugins/agent-kit/README.md) describes the skills and subagents. Claude loads a skill when a request matches its description, and you can also invoke one directly as `/agent-kit:<skill>`.
 
 ## Install
 
@@ -35,7 +35,7 @@ It's recommended to turn on auto-update, which is off by default for marketplace
 
 ## Develop
 
-Edit the skills and agents directly in the [Claude Code plugin](plugins/claude/agent-kit/). To try local edits in Claude Code, install the plugin from your checkout:
+Edit the skills and agents directly in the [Claude Code plugin](plugins/agent-kit/). To try local edits in Claude Code, install the plugin from your checkout:
 
 ```bash
 claude plugin marketplace add ./
@@ -44,6 +44,6 @@ claude plugin install agent-kit@andreimaxim
 
 ## Release from `main`
 
-For a release, update the version in the [plugin manifest](plugins/claude/agent-kit/.claude-plugin/plugin.json). Tag the release commit on `main` as `vX.Y.Z` and push the tag.
+For a release, update the version in the [plugin manifest](plugins/agent-kit/.claude-plugin/plugin.json). Tag the release commit on `main` as `vX.Y.Z` and push the tag.
 
 Claude can sync the marketplace after publication. Publishing a Git tag does not update every device.
