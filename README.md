@@ -2,9 +2,9 @@
 
 A Claude Code plugin marketplace for software engineering, technical writing, and AI evaluations.
 
-| Plugin | Description | Install name |
-| :--- | :--- | :--- |
-| [Engineering Skills](plugins/engineering/README.md) | Plan and build features, review code, write documentation and prompts, and design AI evals. | `engineering@andreimaxim` |
+| Plugin | Description |
+| :--- | :--- |
+| [engineering](plugins/engineering/README.md) | Plan and build features, review code, write documentation and prompts, and design AI evals. |
 
 ## Install
 
