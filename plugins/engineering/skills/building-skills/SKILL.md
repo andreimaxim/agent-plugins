@@ -18,7 +18,7 @@ explaining what the skill does and when it applies. Use words likely to appear i
 
 ## Skill body
 
-Before writing or revising the body or reference files, load the `agent-kit:writing-prompts` skill
+Before writing or revising the body or reference files, load the `engineering:writing-prompts` skill
 for guidance on writing model instructions.
 
 Open with a title and a brief purpose statement. Specify the capability, intended result,
@@ -50,7 +50,7 @@ Choose the stages appropriate to the skill's maturity and what changed.
    evaluators from observed failure modes and compare the agent's performance with and without
    the skill.
 
-Prefer real traces. When they're scarce, use `agent-kit:generating-scenarios` to prepare inputs for
+Prefer real traces. When they're scarce, use `engineering:generating-scenarios` to prepare inputs for
 synthetic traces.
 
 Agree on the scope and cost of formal evaluations with the user before running them.

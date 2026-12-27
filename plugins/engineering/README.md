@@ -1,4 +1,4 @@
-# Agent Kit
+# Engineering Skills
 
 ## Plan and build
 
@@ -6,7 +6,7 @@ Ask Claude Code for a change in ordinary language. For example:
 
 > Our monitor gets a 500 from `/health?verbose=1` even though the tests are green. Can you fix it? Keep the plain `/health` response as it is. Please try it over HTTP too.
 
-Claude decides whether to use `workflow` based on your request. You don't need any extra setup. To choose it explicitly, start your request with `/agent-kit:workflow`. The proposed replacement is `/agent-kit:orchestrating`.
+Claude decides whether to use `workflow` based on your request. You don't need any extra setup. To choose it explicitly, start your request with `/engineering:workflow`. The proposed replacement is `/engineering:orchestrating`.
 
 ### What you approve
 
@@ -29,10 +29,10 @@ Confirmed failures go back to the implementer. Claude repeats checks, rechecks a
 
 ### Other entry points
 
-- `/agent-kit:shaping` plans or revises a change without starting implementation.
-- `/agent-kit:reviewing-changes` reviews a branch, diff or pull request without editing it.
-- `/agent-kit:proving-changes` verifies an existing change and reports what the evidence shows and what remains uncertain.
-- Proposed: `/agent-kit:uncovering-blind-spots` looks for assumptions you've overlooked and questions you haven't asked.
+- `/engineering:shaping` plans or revises a change without starting implementation.
+- `/engineering:reviewing-changes` reviews a branch, diff or pull request without editing it.
+- `/engineering:proving-changes` verifies an existing change and reports what the evidence shows and what remains uncertain.
+- Proposed: `/engineering:uncovering-blind-spots` looks for assumptions you've overlooked and questions you haven't asked.
 
 ### Tools and permissions
 
@@ -46,7 +46,7 @@ The subagents draw on Amp's subagent patterns, [proving-changes](https://github.
 
 ## Write for people
 
-Agent Kit helps Claude Code write text that people read, such as explanations of code, names in code, documentation, and website text.
+The plugin helps Claude Code write text that people read, such as explanations of code, names in code, documentation, and website text.
 
 ### Skills
 
@@ -56,12 +56,12 @@ Agent Kit helps Claude Code write text that people read, such as explanations of
 
 ### Example prompts
 
-- `/agent-kit:explaining-code Explain how a request reaches the database in this repository. Read the relevant code and show the call path.`
-- `/agent-kit:naming-things Review the name documentDate in this checkout. Trace where it is set and read, then recommend a name without editing files.`
-- `/agent-kit:naming-things Our payment webhook runs twice on timeout retries and double-charges customers. Before we code anything, help me frame what kind of problem this is.`
-- `/agent-kit:naming-things RiskRestrictionService and 'restricted' mode feel vague and bureaucratic. Help me find a concrete name that fits the behavior and gives us clean verbs.`
-- `/agent-kit:plain-writing Rewrite this sentence in plain language: We leverage a robust orchestration layer to seamlessly facilitate data ingestion.`
-- `/agent-kit:plain-writing Review the text on this website so people can understand it easily. Check sentence structure, word order, and terminology, and preserve the facts and important qualifications.`
+- `/engineering:explaining-code Explain how a request reaches the database in this repository. Read the relevant code and show the call path.`
+- `/engineering:naming-things Review the name documentDate in this checkout. Trace where it is set and read, then recommend a name without editing files.`
+- `/engineering:naming-things Our payment webhook runs twice on timeout retries and double-charges customers. Before we code anything, help me frame what kind of problem this is.`
+- `/engineering:naming-things RiskRestrictionService and 'restricted' mode feel vague and bureaucratic. Help me find a concrete name that fits the behavior and gives us clean verbs.`
+- `/engineering:plain-writing Rewrite this sentence in plain language: We leverage a robust orchestration layer to seamlessly facilitate data ingestion.`
+- `/engineering:plain-writing Review the text on this website so people can understand it easily. Check sentence structure, word order, and terminology, and preserve the facts and important qualifications.`
 
 For a code question, open the relevant repository and identify an entry point or symbol that exists in it.
 
@@ -83,7 +83,7 @@ The sentence and list-length rules distinguish prose from short labels and requi
 
 ## Write for models
 
-Agent Kit helps Claude Code write and revise instructions that an agent reads, such as skills, subagent system prompts, and subagent briefs.
+The plugin helps Claude Code write and revise instructions that an agent reads, such as skills, subagent system prompts, and subagent briefs.
 
 ### Skills
 
@@ -93,10 +93,10 @@ Agent Kit helps Claude Code write and revise instructions that an agent reads, s
 
 ### Example prompts
 
-- `/agent-kit:building-skills Create a skill for writing release notes from the current branch's changes. Define when it should load and when it shouldn't.`
-- `/agent-kit:building-agents Review agents/dependency-auditor.md. Check whether it can modify files and whether its description tells callers what to supply.`
-- `/agent-kit:writing-prompts Review this subagent prompt for repeated or conflicting instructions, and propose a version that states the expected result instead of a step list.`
-- `/agent-kit:writing-prompts Write a brief for a reviewing subagent to check the current branch's changes without biasing its conclusion.`
+- `/engineering:building-skills Create a skill for writing release notes from the current branch's changes. Define when it should load and when it shouldn't.`
+- `/engineering:building-agents Review agents/dependency-auditor.md. Check whether it can modify files and whether its description tells callers what to supply.`
+- `/engineering:writing-prompts Review this subagent prompt for repeated or conflicting instructions, and propose a version that states the expected result instead of a step list.`
+- `/engineering:writing-prompts Write a brief for a reviewing subagent to check the current branch's changes without biasing its conclusion.`
 
 For a repository-specific request, open that repository and identify the file or workflow you want to change.
 
@@ -110,7 +110,7 @@ Claude Code's permissions and your project settings still apply to file edits an
 
 ## Measure and improve
 
-Agent Kit helps you build and extend evals for an AI system. The [`generating-scenarios`](skills/generating-scenarios/SKILL.md) skill covers the first step of the workflow below. You carry out the remaining steps separately.
+The plugin helps you build and extend evals for an AI system. The [`generating-scenarios`](skills/generating-scenarios/SKILL.md) skill covers the first step of the workflow below. You carry out the remaining steps separately.
 
 ### Eval workflow
 

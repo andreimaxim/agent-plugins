@@ -9,7 +9,7 @@ Give the user enough evidence to judge whether a change works as expected withou
 
 ## 1. Delegate verification
 
-Establish what the user wants verified. Delegate to a fresh `agent-kit:prover`,
+Establish what the user wants verified. Delegate to a fresh `engineering:prover`,
 withholding your diagnosis and conclusions.
 
 ## 2. Resolve gaps

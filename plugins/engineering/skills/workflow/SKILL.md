@@ -8,14 +8,14 @@ description: Use when the user requests a change to repository code or to how th
 Keep the user's decisions and the agreed plan in this conversation. You coordinate the work,
 check the evidence and resolve questions with the user. Delegate these responsibilities:
 
-- `agent-kit:implementer` designs the solution, changes code and tests, and runs the project's checks.
-- `agent-kit:prover` independently verifies each claim by running the software.
-- `agent-kit:reviewer` looks for defects in the plan, code and tests. It may run isolated tests to investigate a finding.
-- `agent-kit:writer` edits the plan and writes the final brief.
+- `engineering:implementer` designs the solution, changes code and tests, and runs the project's checks.
+- `engineering:prover` independently verifies each claim by running the software.
+- `engineering:reviewer` looks for defects in the plan, code and tests. It may run isolated tests to investigate a finding.
+- `engineering:writer` edits the plan and writes the final brief.
 
 ## Shape
 
-Invoke `agent-kit:shaping` first, even for an existing plan. Run the shaping spike yourself.
+Invoke `engineering:shaping` first, even for an existing plan. Run the shaping spike yourself.
 Delegate implementation only once the user has approved the plan. Then continue through the
 brief without asking between stages.
 
@@ -42,7 +42,7 @@ flowchart TD
   Review -->|clean| Brief[Writer: review brief]
 ```
 
-Use a fresh `agent-kit:prover` when the user requests runtime evidence or the existing
+Use a fresh `engineering:prover` when the user requests runtime evidence or the existing
 checks leave consequential behavior unverified. Withhold your diagnosis and conclusions.
 Wait for verification to finish before starting review.
 
@@ -50,7 +50,7 @@ Send the implementer a minimal reproduction for each failed claim. For inconclus
 request a more discriminating experiment. If verification is blocked, resolve the prerequisite
 or report what prevents completion.
 
-For review, invoke `agent-kit:reviewing-changes` on the agreed plan and current diff.
+For review, invoke `engineering:reviewing-changes` on the agreed plan and current diff.
 Send confirmed findings back to the implementer. After fixes, repeat checks, verify affected
 behavior again and review the updated diff.
 

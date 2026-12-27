@@ -12,7 +12,7 @@ untracked files, against `HEAD`. Review a branch from its merge base with the ta
 
 ## 2. Run independent reviews
 
-Launch one fresh `agent-kit:reviewer` in parallel for each review profile:
+Launch one fresh `engineering:reviewer` in parallel for each review profile:
 
 - [correctness.md](references/correctness.md)
 - [security.md](references/security.md)

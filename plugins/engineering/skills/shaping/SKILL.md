@@ -1,6 +1,6 @@
 ---
 name: shaping
-description: Use when the user asks to plan, design, explore trade-offs for a proposed change, or revise a technical plan without implementing it yet. For requests to change repository code, start with agent-kit:workflow.
+description: Use when the user asks to plan, design, explore trade-offs for a proposed change, or revise a technical plan without implementing it yet. For requests to change repository code, start with engineering:workflow.
 ---
 
 # Shaping
@@ -59,13 +59,13 @@ For each technical choice, ask: “Could we do this differently and still meet e
 requirement?” If so, omit it unless it explains feasibility or a trade-off. In that case,
 present it as an option.
 
-Ask `agent-kit:writer` to edit the complete draft for product and engineering reviewers.
+Ask `engineering:writer` to edit the complete draft for product and engineering reviewers.
 Give only the headings as the format. Check that the edit preserves every commitment.
 
 ## 5. Review the plan
 
 For a blind review, withhold the shaping conversation and your conclusions. Give a fresh
-`agent-kit:reviewer` the absolute path to [plan-review.md](references/plan-review.md) and:
+`engineering:reviewer` the absolute path to [plan-review.md](references/plan-review.md) and:
 
 - The original request or ticket, including material comments
 - The edited plan and settled decisions

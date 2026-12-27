@@ -48,7 +48,7 @@ attribution footer.
 
 ## Write about the system and the change
 
-Use the `agent-kit:plain-writing` skill. Write impersonally, without first-person accounts of checks run or
+Use the `engineering:plain-writing` skill. Write impersonally, without first-person accounts of checks run or
 skipped. Organize longer explanations as narrative paragraphs under takeaway headings rather than
 long bullet lists.
 

@@ -7,8 +7,8 @@
   },
   "plugins": [
     {
-      "name": "agent-kit",
-      "source": "./plugins/agent-kit"
+      "name": "engineering",
+      "source": "./plugins/engineering"
     }
   ]
 }

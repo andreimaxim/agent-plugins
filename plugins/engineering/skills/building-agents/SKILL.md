@@ -23,7 +23,7 @@ Let the subagent inherit all the caller's tools unless the user specifies a subs
 
 ## System prompt
 
-Load `agent-kit:writing-prompts` before writing or revising the system prompt or caller briefs.
+Load `engineering:writing-prompts` before writing or revising the system prompt or caller briefs.
 
 Write a self-contained system prompt. A subagent may not inherit the caller's conversation
 or loaded skills.
@@ -42,7 +42,7 @@ Choose the stages appropriate to the subagent's maturity and what changed.
    evaluators from observed failure modes. Test the subagent's safety boundaries and include
    a negative control. Compare revisions on the same briefs in fresh sessions.
 
-Prefer real traces. When they're scarce, use `agent-kit:generating-scenarios` to prepare inputs for
+Prefer real traces. When they're scarce, use `engineering:generating-scenarios` to prepare inputs for
 synthetic traces.
 
 Agree on the scope and cost of formal evaluations with the user before running them.
