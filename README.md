@@ -35,7 +35,7 @@ It's recommended to turn on auto-update, which is off by default for marketplace
 
 ## Develop
 
-Edit the skills and agents directly in the [Claude Code](plugins/claude/agent-kit/) and [Antigravity](plugins/antigravity/) plugins. To try local edits in Claude Code, install the plugin from your checkout:
+Edit the skills and agents directly in the [Claude Code plugin](plugins/claude/agent-kit/). To try local edits in Claude Code, install the plugin from your checkout:
 
 ```bash
 claude plugin marketplace add ./
@@ -44,6 +44,6 @@ claude plugin install agent-kit@andreimaxim
 
 ## Release from `main`
 
-For a release, update the version in both plugin manifests. Tag the release commit on `main` as `vX.Y.Z` and push the tag.
+For a release, update the version in the [plugin manifest](plugins/claude/agent-kit/.claude-plugin/plugin.json). Tag the release commit on `main` as `vX.Y.Z` and push the tag.
 
-Claude can sync the marketplace after publication. Antigravity updates on request. Each client reports its own active version. Publishing a Git tag does not update every device.
+Claude can sync the marketplace after publication. Publishing a Git tag does not update every device.
