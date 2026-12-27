@@ -1,23 +1,10 @@
-# Engineering Skills
+# Claude Plugins
 
-Engineering Skills is a Claude Code plugin for planning and building features, explaining code, writing for people or models, and designing AI evals.
-
-## Skills and subagents
-
-The table includes two proposed changes. The [released Claude plugin](plugins/engineering/skills) uses `workflow` in place of `orchestrating` and does not yet include `uncovering-blind-spots`.
-
-| Task | Description | Skills |
-| :- | :- | :- |
-| [Plan and build](plugins/engineering/README.md#plan-and-build) | Shape a raw idea into a bounded plan, then implement it | `orchestrating`, `shaping`, `proving-changes`, `reviewing-changes`, `uncovering-blind-spots` |
-| [Write for people](plugins/engineering/README.md#write-for-people) | Explain code, choose names, and write plain prose for people to read | `explaining-code`, `naming-things`, `plain-writing` |
-| [Write for models](plugins/engineering/README.md#write-for-models) | Write and revise skills, system prompts, and other model instructions | `building-skills`, `building-agents`, `writing-prompts` |
-| [Measure and improve](plugins/engineering/README.md#measure-and-improve) | Build evals that find where an AI system falls short and show whether changes help | `generating-scenarios` |
-
-The [plugin README](plugins/engineering/README.md) describes the skills and subagents. Claude loads a skill when a request matches its description, and you can also invoke one directly as `/engineering:<skill>`.
+- [Engineering Skills](plugins/engineering/README.md) (`engineering`) helps you plan and build features, review code, write documentation and prompts, and design AI evals.
 
 ## Install
 
-To install Claude Code's plugin from the terminal, run:
+To install Engineering Skills from the terminal, run:
 
 ```bash
 claude plugin marketplace add andreimaxim/claude-plugins
@@ -42,8 +29,6 @@ claude plugin marketplace add ./
 claude plugin install engineering@andreimaxim
 ```
 
-## Release from `main`
+## Updates from `main`
 
-For a release, update the version in the [plugin manifest](plugins/engineering/.claude-plugin/plugin.json). Tag the release commit on `main` as `vX.Y.Z` and push the tag.
-
-Claude can sync the marketplace after publication. Publishing a Git tag does not update every device.
+Claude Code uses the Git commit as the plugin version. Push changes to `main` without bumping a version or creating a tag. Users who enable auto-update receive the changes the next time Claude Code checks for updates.
