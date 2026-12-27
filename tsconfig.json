@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src/build/*.ts", "src/evals/run.ts", "src/evals/lib/*.ts", "plugins/amp/plugins/*/index.ts"]
+  "include": ["src/build/*.ts", "src/evals/run.ts", "src/evals/lib/*.ts"]
 }

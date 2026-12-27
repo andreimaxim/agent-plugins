@@ -51,7 +51,6 @@ const handoffs = {
 type Binding = {
   agent: (name: string) => string;
   skill: (name: string) => string;
-  delegation?: string;
 } & ({ handoff: "paths" } | { handoff: "contents"; dispatch: string });
 
 export function writeSkills(destination: string, binding: Binding, exclude?: Exclusion) {
@@ -65,16 +64,13 @@ export function writeSkills(destination: string, binding: Binding, exclude?: Exc
     for (const [key, value] of Object.entries(handoffs[binding.handoff])) {
       template = template.replace(`{{${key}}}`, value);
     }
-    let text = template.replace(/\{\{(agent|skill):([\w-]+)\}\}/g, (_, kind: "agent" | "skill", id: string) => {
+    const text = template.replace(/\{\{(agent|skill):([\w-]+)\}\}/g, (_, kind: "agent" | "skill", id: string) => {
       if (!(kind === "agent" ? agentNames : skillNames).includes(id)) {
         throw new Error(`${skill} references unknown ${kind}: ${id}`);
       }
       return binding[kind](id);
     });
     if (text.includes("{{")) throw new Error(`Unresolved instruction in ${skill}`);
-    if (binding.delegation && template.includes("{{agent:")) {
-      text = text.replace(/^(# .+)$/m, `$1\n\n${binding.delegation}`);
-    }
     definition(text, skill);
     write(file, text);
     if (skill === "plain-writing") cpSync(join(kitRoot, "LICENSE"), join(dir, "LICENSE"));

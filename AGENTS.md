@@ -1,6 +1,6 @@
 # Agent Kit
 
-- For installation or updates, follow the requested platform in [INSTALL.md](INSTALL.md). A request to update personal Amp skills and agents is not a source release.
+- For installation or updates, follow the requested platform in [INSTALL.md](INSTALL.md).
 - Author skills in `src/skills/` and roles in `src/agents/`. Put platform-specific registration and instructions in `src/build/`. Use one root package version. Add no aliases, migrations or readers for other layouts.
 - `npm run check` rebuilds the distributions, typechecks, tests and validates. Commit `plugins/` and `.claude-plugin/marketplace.json` only when preparing a release.
 - Use Node 24 native TypeScript with erasable syntax. Each file format, directory convention and runtime name has one owner. Keep loading and persistence separate from computation and reporting.

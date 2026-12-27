@@ -2,15 +2,12 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import type { PluginAPI, PluginToolContext, PluginToolDefinition } from "@ampcode/plugin";
 import { parse } from "yaml";
-import register from "../../plugins/amp/plugins/agent-kit/index.ts";
 import { claudePath } from "./claude.ts";
 import * as Kit from "./kit.ts";
 
 const claude = join(Kit.kitRoot, claudePath);
 const agy = join(Kit.kitRoot, "plugins/antigravity");
-const amp = join(Kit.kitRoot, "plugins/amp");
 const read = (file: string) => readFileSync(file, "utf8");
 
 test("only the native Antigravity package is visible to bulk install", () => {
@@ -20,7 +17,7 @@ test("only the native Antigravity package is visible to bulk install", () => {
   assert.deepEqual(visible, ["antigravity"]);
   const catalog = JSON.parse(read(join(Kit.kitRoot, ".claude-plugin/marketplace.json")));
   assert.deepEqual(catalog.plugins, [{ name: "agent-kit", source: "./plugins/claude/agent-kit" }]);
-  for (const file of [join(claude, ".claude-plugin/plugin.json"), join(agy, "plugin.json"), join(amp, "plugins/agent-kit/kit.json")]) {
+  for (const file of [join(claude, ".claude-plugin/plugin.json"), join(agy, "plugin.json")]) {
     assert.equal(JSON.parse(read(file)).version, Kit.version);
   }
 });
@@ -28,7 +25,6 @@ test("only the native Antigravity package is visible to bulk install", () => {
 test("all packages ship the same skills and references with native dispatch", () => {
   for (const [dir, reviewer, workflow, profile] of [
     [claude, "agent-kit:reviewer", "agent-kit:workflow", "the absolute path to"],
-    [amp, "am_reviewer", "workflow", "the contents of"],
     [agy, "am-reviewer", "workflow", "the contents of"],
   ]) {
     const skills = join(dir, "skills");
@@ -71,39 +67,4 @@ test("all packages ship the same skills and references with native dispatch", ()
     });
     assert.ok(native.endsWith(`---\n\n${agent.prompt}`));
   }
-});
-
-test("Amp registers each role's model and rejects mismatched releases before starting it", async () => {
-  const tools = new Map<string, PluginToolDefinition>();
-  const runs: unknown[] = [];
-  const settings: Record<string, unknown> = {};
-  register({
-    registerTool(tool: PluginToolDefinition) { tools.set(tool.name, tool); },
-    createAgent({ name, model, reasoningEffort, instructions }: { name: string, model: string, reasoningEffort: string, instructions: string }) {
-      settings[name] = { model, reasoningEffort };
-      return { run(brief: string, options: unknown) {
-        runs.push({ brief, options });
-        return { text: instructions };
-      } };
-    },
-  } as unknown as PluginAPI);
-  assert.deepEqual([...tools.keys()], ["am_implementer", "am_prover", "am_reviewer", "am_writer"]);
-  const astra = (reasoningEffort: string) => ({ model: "openai/gpt-6.3-astra", reasoningEffort });
-  assert.deepEqual(settings, {
-    "agent-kit:implementer": astra("high"),
-    "agent-kit:prover": astra("medium"),
-    "agent-kit:reviewer": astra("high"),
-    "agent-kit:writer": astra("medium"),
-  });
-  const ctx = { thread: { id: "T-parent" } } as unknown as PluginToolContext;
-  const reviewer = tools.get("am_reviewer")!;
-  const skill = read(join(amp, "skills/reviewing-changes/SKILL.md"));
-  const release = skill.match(/set `release` to "([^"]+)"/)?.[1];
-  assert.equal(release, Kit.version);
-  await assert.rejects(reviewer.execute({ brief: "test", release: "other" }, ctx), /mismatch/);
-  await assert.rejects(reviewer.execute({ brief: " ", release }, ctx), /nonempty/);
-  assert.equal(runs.length, 0);
-  const answer = await reviewer.execute({ brief: "design", release }, ctx);
-  assert.match(String(answer), /independent technical reviewer/);
-  assert.deepEqual(runs, [{ brief: "design", options: { parentThreadID: "T-parent" } }]);
 });

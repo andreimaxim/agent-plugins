@@ -17,7 +17,7 @@ The [plugin README](src/README.md) describes the skills and subagents. Claude lo
 
 ## Install
 
-For Claude Desktop sync, Antigravity or Amp, see [Install or update Agent Kit](INSTALL.md). For Claude Code in the terminal only, run:
+For Claude Desktop sync or Antigravity, see [Install or update Agent Kit](INSTALL.md). For Claude Code in the terminal only, run:
 
 ```bash
 claude plugin marketplace add andreimaxim/agent-kit
@@ -59,4 +59,4 @@ Keep generated `plugins/` and `.claude-plugin/marketplace.json` out of ordinary 
 
 For a release, bump the package version, run `npm run check` and review the generated files. Commit them with `package.json` and `package-lock.json`. Tag the release commit on `main` as `vX.Y.Z` and push the tag.
 
-Claude can sync the marketplace after publication. Antigravity and Amp update on request. Each client reports its own active version. Publishing a Git tag does not update every device.
+Claude can sync the marketplace after publication. Antigravity updates on request. Each client reports its own active version. Publishing a Git tag does not update every device.
