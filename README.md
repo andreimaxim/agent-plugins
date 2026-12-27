@@ -1,6 +1,10 @@
 # Claude Plugins
 
-- [Engineering Skills](plugins/engineering/README.md) (`engineering`) helps you plan and build features, review code, write documentation and prompts, and design AI evals.
+A Claude Code plugin marketplace for software engineering, technical writing, and AI evaluations.
+
+| Plugin | Description | Install name |
+| :--- | :--- | :--- |
+| [Engineering Skills](plugins/engineering/README.md) | Plan and build features, review code, write documentation and prompts, and design AI evals. | `engineering@andreimaxim` |
 
 ## Install
 
