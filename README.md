@@ -35,11 +35,11 @@ It's recommended to turn on auto-update, which is off by default for marketplace
 
 ## Develop
 
-Edit skills under `src/skills/` and roles under `src/agents/`. Use Node 24 and npm to rebuild the packages, typecheck, run the offline tests and validate the Claude marketplace and plugin:
+Edit skills under `src/skills/` and roles under `src/agents/`. Use Node 24 and npm to rebuild the packages:
 
 ```bash
 npm ci
-npm run check
+npm run build
 ```
 
 With `agy`, Git, Bash and `jq` installed, run `bash src/build/install.test.sh` to test Claude and Antigravity installation in a disposable home. No model account is required for these checks.
@@ -57,6 +57,6 @@ claude plugin install agent-kit@andreimaxim
 
 Keep generated `plugins/` and `.claude-plugin/marketplace.json` out of ordinary source commits. They hold the most recent release. `npm run build` replaces the entire `plugins/` directory.
 
-For a release, bump the package version, run `npm run check` and review the generated files. Commit them with `package.json` and `package-lock.json`. Tag the release commit on `main` as `vX.Y.Z` and push the tag.
+For a release, bump the package version, run `npm run build` and review the generated files. Commit them with `package.json` and `package-lock.json`. Tag the release commit on `main` as `vX.Y.Z` and push the tag.
 
 Claude can sync the marketplace after publication. Antigravity updates on request. Each client reports its own active version. Publishing a Git tag does not update every device.
