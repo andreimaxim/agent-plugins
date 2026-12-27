@@ -8,12 +8,12 @@ The table includes two proposed changes. The [released Claude plugin](plugins/cl
 
 | Task | Description | Skills |
 | :- | :- | :- |
-| [Plan and build](src/README.md#plan-and-build) | Shape a raw idea into a bounded plan, then implement it | `orchestrating`, `shaping`, `proving-changes`, `reviewing-changes`, `uncovering-blind-spots` |
-| [Write for people](src/README.md#write-for-people) | Explain code, choose names, and write plain prose for people to read | `explaining-code`, `naming-things`, `plain-writing` |
-| [Write for models](src/README.md#write-for-models) | Write and revise skills, system prompts, and other model instructions | `building-skills`, `building-agents`, `writing-prompts` |
-| [Measure and improve](src/README.md#measure-and-improve) | Build evals that find where an AI system falls short and show whether changes help | `generating-scenarios` |
+| [Plan and build](plugins/claude/agent-kit/README.md#plan-and-build) | Shape a raw idea into a bounded plan, then implement it | `orchestrating`, `shaping`, `proving-changes`, `reviewing-changes`, `uncovering-blind-spots` |
+| [Write for people](plugins/claude/agent-kit/README.md#write-for-people) | Explain code, choose names, and write plain prose for people to read | `explaining-code`, `naming-things`, `plain-writing` |
+| [Write for models](plugins/claude/agent-kit/README.md#write-for-models) | Write and revise skills, system prompts, and other model instructions | `building-skills`, `building-agents`, `writing-prompts` |
+| [Measure and improve](plugins/claude/agent-kit/README.md#measure-and-improve) | Build evals that find where an AI system falls short and show whether changes help | `generating-scenarios` |
 
-The [plugin README](src/README.md) describes the skills and subagents. Claude loads a skill when a request matches its description, and you can also invoke one directly as `/agent-kit:<skill>`.
+The [plugin README](plugins/claude/agent-kit/README.md) describes the skills and subagents. Claude loads a skill when a request matches its description, and you can also invoke one directly as `/agent-kit:<skill>`.
 
 ## Install
 
@@ -35,18 +35,7 @@ It's recommended to turn on auto-update, which is off by default for marketplace
 
 ## Develop
 
-Edit skills under `src/skills/` and roles under `src/agents/`. Use Node 24 and npm to rebuild the packages:
-
-```bash
-npm ci
-npm run build
-```
-
-With `agy`, Git, Bash and `jq` installed, run `bash src/build/install.test.sh` to test Claude and Antigravity installation in a disposable home. No model account is required for these checks.
-
-See [src/evals/README.md](src/evals/README.md) for the evaluation harness and methodology. Sampling and model grading cost money.
-
-To try local edits, install the plugin from your checkout after rebuilding it:
+Edit the skills and agents directly in the [Claude Code](plugins/claude/agent-kit/) and [Antigravity](plugins/antigravity/) plugins. To try local edits in Claude Code, install the plugin from your checkout:
 
 ```bash
 claude plugin marketplace add ./
@@ -55,8 +44,6 @@ claude plugin install agent-kit@andreimaxim
 
 ## Release from `main`
 
-Keep generated `plugins/` and `.claude-plugin/marketplace.json` out of ordinary source commits. They hold the most recent release. `npm run build` replaces the entire `plugins/` directory.
-
-For a release, bump the package version, run `npm run build` and review the generated files. Commit them with `package.json` and `package-lock.json`. Tag the release commit on `main` as `vX.Y.Z` and push the tag.
+For a release, update the version in both plugin manifests. Tag the release commit on `main` as `vX.Y.Z` and push the tag.
 
 Claude can sync the marketplace after publication. Antigravity updates on request. Each client reports its own active version. Publishing a Git tag does not update every device.

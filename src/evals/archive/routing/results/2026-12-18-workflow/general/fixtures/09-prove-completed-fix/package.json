@@ -1,1 +1,0 @@
-{"name":"photo-app","scripts":{"dev":"node src/server.js","test":"echo ok"}}

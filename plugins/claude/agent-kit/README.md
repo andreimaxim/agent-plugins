@@ -145,6 +145,6 @@ The workflow draws on Shreya Shankar and Hamel Husain's [guide to synthetic data
 
 ## License
 
-The plugin's original material and the original plain-writing rules are MIT-licensed. The [LICENSE](../LICENSE) file contains the MIT terms and copyright notices for Andrei Maxim and Shreya Shankar.
+The plugin's original material and the original plain-writing rules are MIT-licensed. The [LICENSE](skills/plain-writing/LICENSE) file contains the MIT terms and copyright notices for Andrei Maxim and Shreya Shankar.
 
 The article text and transcribed figures in `plain-writing` remain attributed to Shreya Shankar. The article invites readers to use its checklist in coding agents or make a skill from it. Its source repository does not include a license file, and the plugin's MIT notice does not relicense the article.

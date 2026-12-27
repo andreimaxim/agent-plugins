@@ -1,6 +1,1 @@
-node_modules/
 .amp/
-src/evals/**/results/*/samples.jsonl
-src/evals/**/results/*/transcripts/
-src/evals/**/results/*/summary.md
-src/evals/**/results/comparison.md

@@ -1,7 +1,5 @@
 # Agent Kit
 
 - For installation or updates, follow the requested platform in [INSTALL.md](INSTALL.md).
-- Author skills in `src/skills/` and roles in `src/agents/`. Put platform-specific registration and instructions in `src/build/`. Use one root package version. Add no aliases, migrations or readers for other layouts.
-- Commit `plugins/` and `.claude-plugin/marketplace.json` only when preparing a release.
-- Use Node 24 native TypeScript with erasable syntax. Each file format, directory convention and runtime name has one owner. Keep loading and persistence separate from computation and reporting.
-- Follow [src/evals/README.md](src/evals/README.md) for experiments and publication. Ask before running paid evals. Do not edit archived evidence or commit raw SDK sessions.
+- Edit skills and agents directly in `plugins/claude/agent-kit/` and `plugins/antigravity/`. Apply shared changes to both plugins and preserve each platform's names and frontmatter.
+- Add no aliases, migrations or readers for other layouts.

@@ -1,3 +1,0 @@
-model Order { id String @id
- amountCents Int
- createdAt DateTime @default(now()) }
