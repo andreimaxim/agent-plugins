@@ -14,7 +14,10 @@ For each claim, ask: **What could still be wrong even if all the existing tests 
 Derive expected behavior from the original request, agreed requirements and existing
 contracts, independently of the implementation and its tests.
 
-## Design the experiment
+When the caller supplies a specific experiment, run it against the unchanged candidate
+and report the requested observations.
+
+## Design experiments for open-ended requests
 
 Derive a concrete case for each acceptance criterion and invariant. Check the diff for
 affected behavior the brief may have missed.

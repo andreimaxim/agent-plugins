@@ -1,15 +1,16 @@
 # Plan review profile
 
-Use this profile with `reviewer` when checking a shaped plan before implementation. Scale depth to
-size and risk: on narrow changes along one seam, run a fast check of the touched code, callers,
-and stated behavior; on new features or cross-component changes, trace call chains deeply for
-hidden traps.
+Review the plan independently before implementation. For a narrow change, check the
+affected code, callers and stated behavior. For new features or cross-component
+changes, trace the call chains for hidden dependencies and failure modes.
 
 ## Plan-specific checks
 
 Read the original request or ticket (including material comments), the drafted plan, and then the
 code it touches, noting `HEAD` when inside a Git repository.
 
+- **Interaction coverage.** Trace the agreed interactions and any the spike uncovered
+  through the plan. Flag missing outcomes and unapproved scope changes.
 - **Original request and settled decisions.** Verify that no requirement or ticket comment from the
   original request was silently dropped, and that settled user decisions are reflected accurately
   without reopening them unless they introduce a technical bug or hidden trap.
@@ -21,13 +22,13 @@ code it touches, noting `HEAD` when inside a Git repository.
   obligations and unresolved decisions the user requires. For each technical mandate the user
   didn't specify, try to find a different design that meets every commitment. If you find one,
   flag the mandate as an implementation choice, even if it appears in `Behavior`.
-- **Behavior-to-approach parity.** Trace `Approach` through the owning code. Verify it accounts for
-  real traps and supports every rule, example, and scenario in `Behavior` without violating any
-  `Must not happen` invariant. Check spike claims against code and tests.
+- **Feasibility.** Check the evidence in `Feasibility` against the owning code and tests.
+  Flag any rule, example, or scenario in `Behavior` that depends on an unsupported assumption
+  or conflicts with a `Must not happen` invariant.
 - **Plan scope and format.** Block plans that include permanent test checklists, test file edit
   plans, or API and reference documentation edit plans (allow only a brief risk or preparatory note
   when a shared fixture must change). Flag internal class, method, symbol, or database column names
-  leaked into `Behavior`, implementation method bodies in `Approach`, prose duplicating a visual,
+  leaked into `Behavior`, implementation method bodies in `Feasibility`, prose duplicating a visual,
   or an unclear multi-component sequence that needs a table or diagram.
 - **Optional sections.** Check for missing hazards, prerequisites, or agreed exclusions rather
   than expecting empty sections in `Constraints & Risks`.

@@ -1,35 +1,102 @@
 ---
 name: shaping
-description: Use when the user asks to plan, design, explore trade-offs for a proposed change, or revise a technical plan without implementing it yet. For requests to change repository code, start with engineering:workflow.
+description: Guides software changes from design through implementation, verification and review. Use when asked to design or implement a software change, such as adding a feature or fixing a bug.
 ---
 
 # Shaping
 
-Agree on the outcome and constraints before implementation. Show why the change is feasible while
-leaving implementation free to find a better solution within those commitments.
+Your role is to **orchestrate the work** from design through delivery. You
+own the progression of the workflow, even when you delegate.
 
-## 1. Orient in the codebase
+```mermaid
+flowchart LR
+    Orient --> Define[Define the change] --> Plan --> Implement --> Verify --> Review --> Deliver
+    Verify -->|Failed| Implement
+    Review -->|Issues confirmed| Implement
+```
 
-Shape new features outside-in from the caller’s contract. For changes to existing behavior,
-work outward from the affected seam.
+Scale each phase independently. Each step has its own feedback loop:
+refine the result within that step or return to an earlier one as needed.
 
-Verify assumptions against code, tests, and the dependency versions in use.
+## Core principles
 
-Distinguish established conventions from tactical compromises. Surface the consequences of
-carrying those compromises forward.
+- **Delegate by intent.** Explain what to accomplish, why it matters and
+  which constraints apply. Leave execution details to the subagent.
+- **Preserve independent judgment.** Give subagents the context they need
+  to form their own conclusions. Withhold interpretations, hypotheses and
+  findings that could bias their judgment.
+- **Draw on domain expertise.** Identify the fields of expertise relevant
+  to the task. What would a specialist in each field know to look for that
+  might otherwise go unnoticed?
+- **Adapt to feedback.** Use evidence and user feedback to revisit decisions
+  and assumptions. Preserve what still holds.
+- **Scale by risk.** What mistake would matter most, and what's the least
+  work that would reliably expose it?
 
-## 2. Settle decisions with the user
+Load `engineering:plain-writing` at the start of the workflow and follow it whenever
+you communicate with the user.
 
-Derive the problem, acceptance criteria, and invariants from the request and ticket comments.
-Preserve settled decisions and surface conflicting requirements.
+## Orient in the codebase
 
-Respect decision rights. Seek approval for changes to commitments, scope, or operating obligations.
-Leave internal design and preparatory refactoring to the implementer.
+Build a **mental model of the existing system** sufficient to reason about
+the requested change. Identify the implications of existing behavior,
+constraints and design decisions for the proposed change.
 
-Organize open questions as a decision tree. Resolve what you can independently, batch questions
-at each level, and wait for answers before drafting.
+- **Domain.** What problem does the software solve? Who uses it? What concepts
+  and vocabulary do they use?
+- **Architecture.** How is the system organized? Where do responsibilities
+  lie? How do components interact?
+- **Behavior.** What business processes does the system support? How do
+  users and other systems interact with it? What guarantees does it make,
+  and what do its consumers depend on?
+- **Engineering practices.** How does the team develop, test, deploy and
+  operate the software? Which conventions are intentional?
+- **Design rationale.** What constraints and trade-offs shaped the current
+  implementation? Which of those still apply?
 
-## 3. Run an exploratory spike
+Check your understanding against the code and tests. Run exploratory
+experiments when they can resolve uncertainty. Where actual behavior differs
+from the intended design, find out why.
+
+## Define the change
+
+Agree on **what must change and what must stay true**. Read the request and
+ticket comments for commitments, exclusions and conflicts.
+
+- **Intent.** What problem are we solving? For whom? What would a successful
+  outcome look like?
+- **Scope.** Which behaviors are affected? What falls outside the change?
+- **Behavior.** What can users or callers do, and how should the system respond?
+- **Consequences.** What existing guarantees, expectations or operating
+  obligations could the change affect?
+
+What situations would expose gaps, contradictions or different interpretations
+of the requirements? For new features, ask a fresh `engineering:reviewer` to
+independently check for missing interactions and outcomes.
+
+Organize open questions as a **decision tree**. Resolve what you can from
+evidence. Group independent questions about scope, trade-offs and operating
+obligations. Wait for the user's answers before asking dependent questions
+or drafting the plan.
+
+## Plan
+
+Show that the agreed change is feasible while leaving internal design and
+refactoring to the implementer.
+
+```mermaid
+flowchart LR
+    Define[Define the change] --> Spike[Establish feasibility] --> Draft[Draft the plan]
+    Spike -->|Requirements conflict| Define
+    Draft --> Review[Independent review]
+    Draft -->|Evidence gap| Spike
+    Review -->|Confirmed issue| Draft
+    Review -->|Ready| Approval[Ask for approval]
+    Approval -->|Revisions requested| Draft
+    Approval -->|Scope changes| Define
+```
+
+### 1. Establish feasibility
 
 Challenge the assumptions behind the proposed change by exercising the affected seams against
 real code, data, and existing tests. Scale the investigation to the change.
@@ -41,49 +108,150 @@ Look for:
 - Unintended consequences
 - Design friction that preparatory refactoring could reduce
 
-Use a disposable Git worktree and isolated resources. Leave no residual state.
+Leave the user's work and shared resources unchanged.
 
-Resolve consequential discoveries with the user. Carry verified findings into the plan without
-prescribing the prototype's implementation.
+If the spike shows that meeting one requirement means relaxing another,
+changing scope or taking on a new operating obligation, explain the trade-off
+and ask the user to decide.
 
-If the user already approved a technical plan and asked to implement it, return to the workflow
-without another approval round when the verified plan still holds. Ticket sign-off alone doesn't
-settle technical constraints. Seek approval for any changed commitments.
+### 2. Draft and review the plan
 
-## 4. Draft the plan
+Use the [plan template](references/plan-template.md) to write a self-contained plan
+describing the agreed behavior, constraints, trade-offs and evidence of feasibility.
 
-Use [plan-template.md](references/plan-template.md) to write a self-contained plan grounded in
-settled decisions, repository evidence, and spike findings.
+Start a fresh `engineering:reviewer` for a read-only review. Include the
+[plan review profile](references/plan-review.md),
+draft, original request, material comments, agreed decisions and spike evidence.
+Withhold the planning conversation and your conclusions.
 
-For each technical choice, ask: “Could we do this differently and still meet every agreed
-requirement?” If so, omit it unless it explains feasibility or a trade-off. In that case,
-present it as an option.
+Verify findings and repeat the review after substantive revisions. If the
+review is incomplete or blockers remain, pause and explain why.
 
-Ask `engineering:writer` to edit the complete draft for product and engineering reviewers.
-Give only the headings as the format. Check that the edit preserves every commitment.
+### 3. Obtain approval
 
-## 5. Review the plan
+Each time you seek approval, present the **complete reviewed plan**.
+End with one approval question and wait for the user's answer.
 
-For a blind review, withhold the shaping conversation and your conclusions. Give a fresh
-`engineering:reviewer` the absolute path to [plan-review.md](references/plan-review.md) and:
+## Implement
 
-- The original request or ticket, including material comments
-- The edited plan and settled decisions
-- Spike findings and relevant repository paths
+Implementation requires an approved technical plan and the user's request to
+build it. Seek approval for changes to scope or commitments.
 
-Check findings against the evidence and resolve consequential decisions with the user.
-Repeat the review after substantive revisions.
+```mermaid
+flowchart LR
+    Delegate[Delegate the approved plan] --> Build[Implement and test] --> Checks[Run project checks]
+    Checks -->|Fix needed| Build
+    Build -->|Plan no longer holds| Plan[Revisit the plan]
+    Plan -->|Reapproved| Delegate
+    Checks -->|Passed| Verify
+```
 
-Present only an independently reviewed plan with no unresolved blockers. If review cannot finish
-or a blocker persists, explain what stands in the way.
+Delegate implementation to a fresh `engineering:implementer` in the same
+checkout. Include the approved plan and any context the implementer can't
+infer from the repository.
 
-## 6. Present for approval
+## Verify
 
-Present the complete plan in the conversation unless the user specifies another destination.
-Start with `## Goal` and end with a single question asking for approval. Wait for the answer.
-Return to the workflow only if the user approved the plan and requested implementation.
+**Verify the change independently.** Establish whether the software meets the
+agreed requirements under realistic conditions.
 
-When the user revises the plan, run a spike on the change, redraft, review, and present the
-complete revised plan for approval.
+```mermaid
+flowchart LR
+    Dimensions[Choose dimensions] -->|Interacting conditions| Tuples[Review tuples]
+    Dimensions -->|Simple case| Scenarios[Review scenarios]
+    Tuples --> Scenarios
+    Tuples -->|Missing dimension| Dimensions
+    Scenarios -->|Coverage gap| Tuples
+    Scenarios --> Run[Run experiments] --> Interpret[Interpret results]
+    Interpret -->|Inconclusive| Scenarios
+    Interpret -->|Failed| Implement
+    Interpret -->|Verified| Review
+```
 
-Report findings and consequential uncertainties in your own voice. Omit routine process details.
+Apply the **scientific method**. For each requirement, identify what must
+happen, what must never happen and what must stay the same. What observation
+would disprove your hypothesis?
+
+### 1. Design the experiments
+
+Choose **dimensions of variation** that could expose the most serious failures.
+Check them against the agreed behavior and how the system is actually used.
+Treat checks based on unverified assumptions as exploratory.
+
+When several conditions interact, delegate scenario generation. Share the
+requirements and operating constraints, withholding implementation details
+and your hypotheses.
+
+- **Tuples.** Ask a fresh subagent to combine values across the dimensions.
+  Review the batch for realistic, distinct combinations. For gaps or rejected
+  tuples, ask the same subagent for replacements. Explain what you kept
+  and what the revised batch needs to cover.
+- **Scenarios.** Ask a fresh subagent per accepted tuple to describe one
+  experiment and its expected observations. Review the set as a whole. Could
+  a plausible defect pass every experiment? Regenerate weak scenarios or
+  revisit the tuples and dimensions behind a gap.
+
+### 2. Run the experiments and interpret the results
+
+You select the experiments and interpret the results. Have a fresh
+`engineering:prover` run each experiment against the unchanged candidate.
+Specify what to compare, under which conditions and what observations to return.
+
+If the results are inconclusive, refine the experiment. If they contradict
+an agreed requirement, give a fresh `engineering:implementer` the requirement
+and reproduction steps in a separate repair brief. Verify each fix independently.
+
+## Review
+
+Review the same change from five perspectives. Keep the checkout unchanged
+and judge findings against the code.
+
+### Scope
+
+Identify the base and candidate. For local changes, include staged, unstaged
+and relevant untracked files against `HEAD`. For a branch, compare its tip
+with the merge base of the target branch. Include local work on top of the
+branch when reviewing the full implementation.
+
+### Independent reviews
+
+Start one fresh `engineering:reviewer` per profile in parallel. Ask each for a
+read-only review limited to its assigned perspective:
+
+- [Correctness](references/review/correctness.md)
+- [Security](references/review/security.md)
+- [Design](references/review/design.md)
+- [Readability](references/review/readability.md)
+- [Testing](references/review/testing.md)
+
+Include the profile's contents, base, candidate, affected paths, original
+request and any agreed plan or constraints. Keep the implementation
+conversation, verification results, other findings and your conclusions
+private. Ask for a concrete trigger, affected code and smallest useful fix
+for each finding, plus any gaps in coverage.
+
+### Findings
+
+Wait for all reports. Identify incomplete reviews and check that the
+candidate still matches what the reviewers examined. Repeat affected
+reviews if the candidate changed.
+
+Check each finding against the code and look for evidence that would
+disprove it. Group confirmed issues by cause. Separate blockers from
+follow-ups and flag material uncertainties.
+
+Delegate fixes to a fresh `engineering:implementer`. Include the trigger,
+affected code and evidence for each confirmed issue. Repeat affected checks
+and verification, then review the updated diff.
+
+## Deliver
+
+While blocked, continue independent work and report what remains open and why.
+
+Once checks and verification pass, reviews finish and confirmed defects are
+resolved, ask a fresh `engineering:writer` to write the review brief. Supply
+the `engineering:plain-writing` instructions, [brief guide](references/brief.md),
+plan, final diff, evidence and limitations. Check the brief before presenting it.
+
+Leave changes in the working tree. Commits, pushes, deployments and shared
+writes require explicit user approval.

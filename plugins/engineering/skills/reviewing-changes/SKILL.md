@@ -14,11 +14,11 @@ untracked files, against `HEAD`. Review a branch from its merge base with the ta
 
 Launch one fresh `engineering:reviewer` in parallel for each review profile:
 
-- [correctness.md](references/correctness.md)
-- [security.md](references/security.md)
-- [design.md](references/design.md)
-- [readability.md](references/readability.md)
-- [testing.md](references/testing.md)
+- [correctness.md](../shaping/references/review/correctness.md)
+- [security.md](../shaping/references/review/security.md)
+- [design.md](../shaping/references/review/design.md)
+- [readability.md](../shaping/references/review/readability.md)
+- [testing.md](../shaping/references/review/testing.md)
 
 Give each reviewer the absolute path to its profile, the same base, candidate, and affected paths,
 and the original request, agreed plan, and constraints when available.

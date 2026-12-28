@@ -4,14 +4,14 @@ Ask Claude Code for a change in ordinary language. For example:
 
 > Our monitor gets a 500 from `/health?verbose=1` even though the tests are green. Can you fix it? Keep the plain `/health` response as it is. Please try it over HTTP too.
 
-Claude decides whether to use `workflow` based on your request. You don't need any extra setup. To choose it explicitly, start your request with `/engineering:workflow`. The proposed replacement is `/engineering:orchestrating`.
+Claude decides whether to use `shaping` based on your request. To choose it explicitly, start your request with `/engineering:shaping`. The previous command, `/engineering:workflow`, still works.
 
 ## Skills
 
 | Skill | Description |
 | :--- | :--- |
-| [`workflow`](skills/workflow/SKILL.md) | Plans a change with you, then coordinates implementation, verification and review once you approve it. |
-| [`shaping`](skills/shaping/SKILL.md) | Turns a request into a feasible plan without implementing it. |
+| [`shaping`](skills/shaping/SKILL.md) | Defines and plans a change with you. Coordinates implementation, verification and review when you approve the plan and ask Claude to build it. |
+| [`workflow`](skills/workflow/SKILL.md) | Invokes `shaping` under the previous command name. |
 | [`proving-changes`](skills/proving-changes/SKILL.md) | Runs the software under realistic conditions to check whether a change works as intended. |
 | [`reviewing-changes`](skills/reviewing-changes/SKILL.md) | Reviews a diff or pull request for bugs, security risks, design issues, readability and test coverage. |
 | [`explaining-code`](skills/explaining-code/SKILL.md) | Uses the code and its history to explain how it works and why it changed. |

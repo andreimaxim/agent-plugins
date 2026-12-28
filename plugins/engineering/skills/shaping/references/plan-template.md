@@ -19,14 +19,11 @@ default; add a compact table for branching rules, filters, permissions, or trans
 example or unified `diff` for a public contract, `Given/When/Then` for bug reproductions or
 multi-step retries, or a Mermaid diagram when prose cannot clarify an async or cache sequence. -->
 
-## Approach
-<!-- Name the owning code paths, intended changes, and verified traps. For each required technical
-choice, name the user decision or verified constraint that requires it. Leave internal design,
-refactoring and the order of edits to the implementer. Reserve snippets for
-external wire contracts (HTTP, JSON, SQL, or config), never implementation method bodies.
-Add a `Component | Change` table (application, config, and schema only) or flow diagram only when
-prose cannot clarify a multi-component change or runtime sequence. Mention tests only briefly for
-shared fixture risks or preparation. -->
+## Feasibility
+<!-- Explain why the agreed behavior is achievable within the constraints. Cite the relevant
+code paths and what the spike demonstrated. Distinguish verified findings from assumptions
+that remain untested. For any required technical choice, identify the user decision or
+verified constraint that makes it necessary. -->
 
 ## Constraints & Risks
 <!-- Optional. Omit empty subsections or the whole section when nothing substantive applies.
