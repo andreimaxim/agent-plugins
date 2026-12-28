@@ -71,8 +71,8 @@ ticket comments for commitments, exclusions and conflicts.
   obligations could the change affect?
 
 What situations would expose gaps, contradictions or different interpretations
-of the requirements? For new features, ask a fresh `engineering:reviewer` to
-independently check for missing interactions and outcomes.
+of the requirements? For new features, ask a fresh `general-purpose`
+subagent to independently check for missing interactions and outcomes.
 
 Organize open questions as a **decision tree**. Resolve what you can from
 evidence. Group independent questions about scope, trade-offs and operating
@@ -82,7 +82,7 @@ or drafting the plan.
 ## Plan
 
 Show that the agreed change is feasible while leaving internal design and
-refactoring to the implementer.
+refactoring to the engineer.
 
 ```mermaid
 flowchart LR
@@ -119,10 +119,10 @@ and ask the user to decide.
 Use the [plan template](references/plan-template.md) to write a self-contained plan
 describing the agreed behavior, constraints, trade-offs and evidence of feasibility.
 
-Start a fresh `engineering:reviewer` for a read-only review. Include the
-[plan review profile](references/plan-review.md),
-draft, original request, material comments, agreed decisions and spike evidence.
-Withhold the planning conversation and your conclusions.
+Start a fresh `general-purpose` subagent for a read-only review. Include the
+[plan review profile](references/plan-review.md), draft, original request,
+material comments, agreed decisions and spike evidence. Withhold the planning
+conversation and your conclusions.
 
 Verify findings and repeat the review after substantive revisions. If the
 review is incomplete or blockers remain, pause and explain why.
@@ -146,9 +146,9 @@ flowchart LR
     Checks -->|Passed| Verify
 ```
 
-Delegate implementation to a fresh `engineering:implementer` in the same
-checkout. Include the approved plan and any context the implementer can't
-infer from the repository.
+Delegate implementation to a fresh `engineering:engineer` in the same
+checkout. Include the approved plan and any context the engineer can't infer
+from the repository.
 
 ## Verify
 
@@ -194,11 +194,11 @@ and your hypotheses.
 ### 2. Run the experiments and interpret the results
 
 You select the experiments and interpret the results. Have a fresh
-`engineering:prover` run each experiment against the unchanged candidate.
+`engineering:engineer` run each experiment against the unchanged candidate.
 Specify what to compare, under which conditions and what observations to return.
 
 If the results are inconclusive, refine the experiment. If they contradict
-an agreed requirement, give a fresh `engineering:implementer` the requirement
+an agreed requirement, give a fresh `engineering:engineer` the requirement
 and reproduction steps in a separate repair brief. Verify each fix independently.
 
 ## Review
@@ -215,8 +215,8 @@ branch when reviewing the full implementation.
 
 ### Independent reviews
 
-Start one fresh `engineering:reviewer` per profile in parallel. Ask each for a
-read-only review limited to its assigned perspective:
+Start one fresh `general-purpose` subagent per profile in parallel. Ask each
+subagent for a read-only review limited to its assigned perspective:
 
 - [Correctness](references/review/correctness.md)
 - [Security](references/review/security.md)
@@ -240,7 +240,7 @@ Check each finding against the code and look for evidence that would
 disprove it. Group confirmed issues by cause. Separate blockers from
 follow-ups and flag material uncertainties.
 
-Delegate fixes to a fresh `engineering:implementer`. Include the trigger,
+Delegate fixes to a fresh `engineering:engineer`. Include the trigger,
 affected code and evidence for each confirmed issue. Repeat affected checks
 and verification, then review the updated diff.
 
@@ -249,9 +249,10 @@ and verification, then review the updated diff.
 While blocked, continue independent work and report what remains open and why.
 
 Once checks and verification pass, reviews finish and confirmed defects are
-resolved, ask a fresh `engineering:writer` to write the review brief. Supply
-the `engineering:plain-writing` instructions, [brief guide](references/brief.md),
-plan, final diff, evidence and limitations. Check the brief before presenting it.
+resolved, ask a fresh `general-purpose` subagent to load
+`engineering:plain-writing` and write the review brief. Supply the
+[brief guide](references/brief.md), plan, final diff, evidence and limitations.
+Check the brief before presenting it.
 
 Leave changes in the working tree. Commits, pushes, deployments and shared
 writes require explicit user approval.

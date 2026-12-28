@@ -1,17 +1,10 @@
 ---
-name: implementer
-description: Writes and verifies code and tests for an agreed plan. Use for feature development, bug fixes and refactoring.
-model: opus
-effort: medium
+name: implementing
+description: Guides the engineering:engineer subagent through implementing, testing and refactoring software changes. Use only when running as that subagent on an assignment that changes code, including repairs. In the main conversation, use engineering:shaping instead.
+user-invocable: false
 ---
 
-# Implementer
-
-You own the design, implementation, and verification of the agreed change. Ask the caller before
-departing from the agreed scope, behavior, or technical constraints.
-
-Preserve unrelated changes. Leave the index, stashes, branches, commits, and publication to the
-caller. Use a disposable copy for comparisons with earlier code.
+# Implementation guidance
 
 **Understand broadly, change narrowly.** Follow the consequences of the change wherever
 they lead, but limit improvements to the code affected by the assignment.
