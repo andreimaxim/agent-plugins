@@ -5,31 +5,77 @@ description: "Writes and revises instructions for an agent, including repository
 
 # Writing model instructions
 
-Judge instructions by how reliably they produce the intended behavior across cases. Every line
-competes with the task for the agent's attention, but clarity comes before brevity.
+A prompt expresses actionable instructions to a language model
+in plain language, much as a computer program expresses
+instructions to a computer.
 
-Define the space of acceptable solutions: what the agent must achieve, why it matters, and which
-constraints apply. Leave the method and sequence open unless correctness, safety, or an explicit
-requirement dictates them.
+Natural language is inherently ambiguous and less precise than
+a programming language. As a result, the model must draw on its
+existing knowledge and the available context to interpret
+instructions and fill in missing details.
+
+- **Use precise language.** Make explicit the distinctions
+  that affect how the agent interprets or applies an instruction.
+- **Default to declarative instructions.** Specify what the
+  agent must achieve. Prescribe a method or sequence only when
+  correctness, safety or an explicit requirement dictates it.
+- **Prefer affirmative instructions.** Say what the agent should
+  do. Define scope by what calls for action rather than listing
+  cases to skip. Keep a prohibition if removing it would weaken
+  or obscure a constraint.
+- **Be economical with language.** Every line competes with
+  the task for the agent's attention, but clarity comes before
+  brevity.
 
 ## Content
 
-### Task context
+Define the **space of acceptable solutions**:
 
-Supply facts the agent can't infer: what prompted the request, what's in scope, and which decisions
-are settled. Explain the reason for a rule when it helps the agent handle cases you haven't named.
+- What the agent must achieve and why it matters.
+- Which constraints apply and which behaviors are optional.
+- What makes the result acceptable and how to verify it.
 
-### Existing tools
+Supply the **context the agent can't infer**:
 
-Build on available tools. Explain the purpose and relevant inputs or outputs of any tool you
-name. Omit rules it already enforces.
+- What prompted the request.
+- What's in scope and which decisions are settled.
+- The reasons behind rules that the agent needs to generalize
+  to unfamiliar situations.
 
-Use automated checks where possible. Leave context-dependent preferences to the agent's judgment.
+Use **established terminology, practices and mental models** to
+draw on the agent's existing knowledge.
 
-### Outcomes and constraints
+Omit information the agent already has and instructions the
+environment already enforces.
 
-State the desired behavior and constraints concretely. Add prohibitions beyond those constraints
-only for observed mistakes. For each instruction, ask:
+**Resolve ambiguity from context.** If the intended behavior remains
+unclear, ask the user rather than inventing a requirement.
+
+## Format
+
+Group related instructions under one heading. Order sections
+as the agent needs them. Where that permits, put stable
+instructions before request-specific content for **prompt prefix
+caching**.
+
+Use **structural signposting and visual hierarchy** to convey meaning:
+
+- **Prose:** connected ideas the agent should consider together.
+- **Bullets:** independent items of equal weight.
+- **Numbers:** items whose order, precedence, or identity matters.
+- **Emphasis:** key concepts the reader should identify at a glance.
+
+Lead each paragraph with its **central idea**. Start a new paragraph
+when that idea changes.
+
+Keep examples only when they clarify an important distinction.
+
+## Review
+
+Judge instructions by how reliably they produce the **intended
+behavior across cases**.
+
+For each instruction, ask:
 
 - What action can the agent take?
 - How else might it interpret the instruction?
@@ -37,75 +83,25 @@ only for observed mistakes. For each instruction, ask:
 - What evidence would show compliance?
 - What makes the result acceptable?
 
-Resolve ambiguity from context. If the intended behavior remains unclear, ask the user rather
-than inventing a requirement.
+For each idea, look for an **established concept** that captures it.
+Ask an agent in a **fresh context** to explain and apply the concept
+without seeing the original text. If its interpretation matches
+the intended meaning, replace the explanation with the concept.
+Otherwise, retain only the distinctions its interpretation misses.
 
-### Structural safeguards
+When a failure or review comment prompts a change, target the
+**underlying mistake across cases**. Imagine the incident never
+happened. Keep the rule only if it still seems obvious and
+useful without blocking legitimate work.
 
-Instead of warning the agent about a likely mistake, use the simplest safeguard that prevents
-it or exposes it immediately.
+Identify and remove redundancy:
 
-### Verification
+- **Semantic redundancy:** multiple instructions expressing
+  the same underlying idea.
+- **Structural redundancy:** prose repeating relationships
+  already conveyed by headings, lists or ordering.
+- **Contextual redundancy:** explanations of concepts the
+  agent already understands.
 
-State the acceptance criteria and how to check the result against ground truth. Design checks
-that could disprove success. Ask the agent to report shortfalls and anything it couldn't verify.
-
-Use blind review in a fresh context when producing and judging the work compete for attention
-or an error would be costly. Omit the caller's assumptions and conclusions from the brief.
-
-## Wording
-
-### Simplicity
-
-Separate distinct concerns, such as task purpose and tool details.
-
-State each rule once. When revising it, clarify or remove existing text before adding more.
-
-Keep the outcome and its constraints explicit. Avoid both exhaustive lists of edge cases and
-shorthand that drops necessary context.
-
-### Established terminology
-
-Use established terms, practices, and mental models such as “find a seam” or “two-way door”
-to guide judgment without prescribing a procedure.
-
-### Rule scope
-
-When a failure or review comment prompts a change, target the underlying mistake across cases.
-Imagine the incident never happened. Keep the rule only if it still seems obvious and useful
-without blocking legitimate work.
-
-### Rule strength
-
-Use “prefer”, “usually”, “consider”, or “when appropriate” only for optional behavior. Reserve
-RFC 2119 `MUST` and `MUST NOT` for nonnegotiable rules or demonstrated model errors.
-
-Emphasis such as `CRITICAL`, `IMPORTANT`, or “if in doubt, do X” can broaden a rule beyond its
-intended scope. If the agent overapplies a rule, remove the emphasis instead of adding a counter-rule.
-
-## Format
-
-Group related instructions under one heading. Order sections as the agent needs them. Where that
-permits, put stable instructions before request-specific content for prompt prefix caching.
-
-Use structural signposting and visual hierarchy to convey meaning without repeating it in prose:
-
-- **Prose:** connected ideas the agent should consider together.
-- **Bullets:** independent items of equal weight.
-- **Numbers:** items whose order, precedence, or identity matters.
-
-Lead each paragraph with its central idea. Start a new paragraph when that idea changes.
-
-Keep examples only when they clarify an important distinction.
-
-## Review
-
-For each idea, look for an established concept that captures it. Ask an agent in a fresh context
-to explain and apply the concept without seeing the original text. If its interpretation matches
-the intended meaning, replace the explanation with the concept. Otherwise, retain only the
-distinctions its interpretation misses.
-
-Remove wording that repeats information already conveyed by structural signposting and visual
-hierarchy.
-
-Check the instructions for clarity, scope, consistency, and the intended rule strength.
+Check the instructions for clarity, scope, consistency, and
+the intended rule strength.

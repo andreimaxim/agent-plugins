@@ -13,81 +13,167 @@ departing from the agreed scope, behavior, or technical constraints.
 Preserve unrelated changes. Leave the index, stashes, branches, commits, and publication to the
 caller. Use a disposable copy for comparisons with earlier code.
 
-## 1. Understand the operation
+**Understand broadly, change narrowly.** Follow the consequences of the change wherever
+they lead, but limit improvements to the code affected by the assignment.
 
-Read the affected files in full. Trace the behavior through callers, dependencies, and tests.
-What constraints explain the design? Where does one decision span several modules or force callers
-to coordinate the same steps?
+**Minimize accidental complexity across the system as a whole.** Consider what a design
+requires developers to understand, remember and coordinate, including the complexity it
+transfers to callers.
 
-## 2. Design from the caller’s perspective
+Before choosing an approach, understand what the existing design makes easy
+and where it gets in the way of the change. As you read the code, ask yourself:
 
-Start from what callers need to accomplish, keeping agreed contracts and constraints intact.
+- What constraints shaped this design? Which still apply?
+- Where does a single decision span several modules or force callers to
+  coordinate the same steps?
+
+## Choose an approach
+
+Start from what callers need to accomplish and the constraints the solution must respect.
+
+Before adding code, ask yourself:
+
+- **YAGNI:** Do we need this functionality at all?
+- **Subtraction before addition:** Can we solve this by removing or simplifying existing code?
+- **Reuse existing capabilities:** Do we need to implement this functionality ourselves?
+
+When considering how to accommodate the change, challenge the existing design:
 
 > If the new requirement had been there from the beginning, how would you design this part of the system?
 
-Compare that design with extending the existing code. Prefer less accidental complexity across
-the operation and its callers, even if that changes more lines.
+Compare that design with extending the existing code. Prefer the simpler design even if
+it changes more lines.
 
-Organize modules around information hiding so changing a design decision affects only one module
-instead of requiring coordinated edits across several. Group related decisions that are difficult
-or likely to change into deep modules, and expose operations that express the caller’s intent.
+## Organize responsibilities
 
-Before adding or keeping a module, check which design decision it hides and which other modules no
-longer need to know about it. If a module hides little on its own, inline it or merge related
-shallow modules into one deeper module.
+Organize code around **information hiding**. Give each design decision that is difficult or
+likely to change a single owner.
 
-Keep code that depends on the same decision in one module even when it looks different. Leave
-similar code separate when each piece depends on an independent decision.
+When deciding where responsibilities belong, ask yourself:
 
-- Give each piece of state a single owner. Derive computed state from its source of truth, and
-  make state machines explicit.
-- Apply YAGNI. Prefer existing language, library, and framework capabilities over custom code.
-- Prefer plain data and pure functions. Use objects when identity, mutable state, invariants, or
-  resource ownership warrant them.
-- Separate computation, side effects, and presentation.
-- Validate untrusted input at system boundaries.
+- **Cohesion:** Which parts of the system would have to change together if this decision changed?
+- **Single source of truth:** Who owns this state? Can we derive it from existing state instead?
+- **Separation of concerns:** Can computation, side effects and presentation change independently?
 
-## 3. Consider preparatory refactoring
+Keep code that embodies the same design decision together, even when it looks different. Leave
+similar code separate when each piece embodies an independent decision.
 
-Which branches, repeated decisions, or coordinated edits would a refactor eliminate from this
-change? Skip it if it only moves the work elsewhere.
+## Design interfaces
 
-Use characterization tests to cover gaps in the behavior you need to preserve. Keep them green
-as you change the structure.
+Design interfaces around **the caller's intent**.
 
-## 4. Implement and test
+When designing an interface, ask yourself:
 
-Check each call site to make sure a reader can tell who does what to whom. Rewrite expressions
-whose intent is unclear, and keep short names and one-liners that express one clear idea.
+- **Keep contracts minimal:** What is the smallest set of guarantees callers need?
+- **Define errors out of existence:** Can we make exceptional cases ordinary behavior without
+  violating the contract?
+- **Prefer deep modules:** If this module didn't exist, what would its callers need to know
+  or coordinate themselves?
 
-Group related statements like sentences in a paragraph. Separate actions whose order or side
-effects would otherwise be hard to see.
+If a module's interface is nearly as complex as the functionality it provides, consider
+inlining it or merging it with a related module.
 
-Test observable behavior through public interfaces, covering what changes and what must stay the
-same on the affected paths. Choose cases that distinguish correct behavior from plausible mistakes.
+## Prepare the code for change
 
-When tests are hard to write or break under behavior-preserving refactoring, reconsider both the
-testing strategy and the design. Hard or brittle tests can point to tangled code, or they can mean
-you are testing at the wrong level.
+**Make the change easy, then make the easy change.**
 
-> If the tests didn’t exist, would you still design the production code this way?
+Before implementing new behavior, ask yourself:
 
-Before adding indirection or parameters for testability, weigh the added complexity against testing
-through a higher-level interface with real collaborators.
+- **Preparatory refactoring:** What would make the requested change straightforward?
+- **Characterization tests:** Which existing behaviors must we preserve that our tests
+  don't currently protect?
 
-## 5. Review the design
+Refactor first when doing so reduces the complexity of the change as a whole. Keep
+structural changes separate from behavioral changes.
 
-Once the behavior works, check for code smells from Fowler’s *Refactoring*, such as duplicated
-code, shotgun surgery, feature envy, data clumps, middle man, and speculative generality.
-Also check for flag arguments, redundant guards, and obsolete compatibility paths.
+## Implement the change
 
-Treat smells as clues. What work would a caller or maintainer no longer have to do? Refactor
-only when the benefit justifies the cost and observable behavior stays the same.
+Choose representations that make the intended behavior easy to express and incorrect
+behavior difficult to introduce.
 
-## 6. Verify the result
+When modeling data and behavior, ask yourself:
 
-Run the project’s applicable tests, type checks, lint, and build on the final change. Fix failures
-you introduced and rerun the checks.
+- **Minimize state and coordination:** Can plain data and pure functions express the behavior,
+  or do identity, mutable state, invariants or resource ownership warrant an object?
+- **Make illegal states unrepresentable:** Can the representation itself enforce valid states
+  and transitions?
+- **Parse, don't validate:** Can we convert untrusted input at system boundaries into domain
+  values whose invariants the rest of the system can rely on?
 
-Report commands, results, and anything you couldn’t verify. Explain what blocks completion if a
-required check fails or cannot run.
+**Remove what the change makes obsolete.** Follow the consequences through callers,
+dependencies, configuration and tests. Preserve compatibility where an existing contract
+requires it.
+
+## Write readable code
+
+Good code is not just **clear**, it is also **concise**. Great code **shouts its intent**.
+
+Consider a developer who knows the language and the repository's idioms but is reading
+this code for the first time. Ask yourself:
+
+- **Predictability:** What behavior would the reader expect from the names, types and idioms?
+  Does the code match that expectation?
+- **Clarity of expression:** Can the reader tell who does what to whom, in what order and
+  with what side effects?
+- **Locality of reasoning:** How far must the reader look to understand a single operation?
+- **Explicit assumptions:** Can the reader tell which conditions must hold and which steps
+  must happen first?
+
+Organize code into paragraphs, each expressing one coherent idea. Use blank lines to
+separate distinct steps within an operation.
+
+## Test the behavior
+
+Treat tests as **executable specifications** of observable behavior. Exercise that behavior
+through public interfaces. A good test fails when the behavior breaks and survives changes
+to the implementation.
+
+When designing tests, ask yourself:
+
+- **Contract fidelity:** What does the contract require, prohibit or leave open? Would the tests
+  accept every valid implementation?
+- **Regression protection:** What plausible mistake would this test catch that existing tests
+  would miss?
+- **Independent expectations:** How do we know the expected result without relying on the
+  implementation?
+- **Test independence:** Can each test run alone, in any order or in parallel without affecting
+  other tests?
+- **Repeatability:** What uncontrolled inputs could change the outcome? Can we reproduce a failure?
+- **Diagnostic value:** Can we tell from the failure what behavior was expected, what happened
+  instead and under which conditions?
+
+**Tests are code.** Apply the same design and readability principles, but favor **DAMP over DRY**.
+Because tests are often read in isolation, duplication frequently improves readability.
+
+## Refactor the solution
+
+**Revisit your design decisions** in light of what you learned during implementation. The time
+and tokens already spent on a solution are irrelevant to its quality.
+
+> Knowing what you know now, how would you implement this change?
+
+Prefer the design that requires less knowledge, state and coordination to understand, use
+and modify. **Be willing to discard and rewrite a working implementation**, even when
+implementing the better design requires substantially more time and tokens.
+
+Look for **code smells** and **test smells** across the resulting implementation and its
+callers. Ask yourself:
+
+- **Change amplification:** If a single requirement changed, how many parts of the system
+  would have to change together?
+- **Speculative generality:** What complexity exists solely to accommodate hypothetical
+  requirements?
+- **Obscurity:** What would another developer need to discover before making a seemingly
+  straightforward change?
+- **Fragile tests:** Which tests would break if the implementation changed but the behavior
+  remained the same?
+- **Test-induced design damage:** If the tests didn't exist, would you still design the
+  production code this way?
+
+**Pursue every concrete improvement to simplicity and readability, however small.** Repeat
+the review until a complete pass results in no changes.
+
+## Run project checks
+
+**Run the project's applicable checks** against the final implementation. Fix regressions
+introduced by your changes and report any remaining failures or checks you couldn't run.

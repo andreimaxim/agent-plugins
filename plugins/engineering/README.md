@@ -16,6 +16,7 @@ Claude decides whether to use `shaping` based on your request. To choose it expl
 | [`reviewing-changes`](skills/reviewing-changes/SKILL.md) | Reviews a diff or pull request for bugs, security risks, design issues, readability and test coverage. |
 | [`explaining-code`](skills/explaining-code/SKILL.md) | Uses the code and its history to explain how it works and why it changed. |
 | [`naming-things`](skills/naming-things/SKILL.md) | Suggests clearer names for code, documentation and domain concepts. |
+| [`uncovering-blind-spots`](skills/uncovering-blind-spots/SKILL.md) | Challenges assumptions and identifies questions that could change how you approach a problem. |
 | [`plain-writing`](skills/plain-writing/SKILL.md) | Writes and edits messages, documents and interface text in plain language. |
 | [`building-skills`](skills/building-skills/SKILL.md) | Creates and evaluates reusable skills, including when Claude should use them. |
 | [`building-agents`](skills/building-agents/SKILL.md) | Defines and evaluates subagents, their roles, the tools they can use and the input they need. |
