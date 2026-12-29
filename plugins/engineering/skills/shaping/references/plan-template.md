@@ -1,35 +1,42 @@
-# Shaping plan template
+# Technical plan
 
-Write a single self-contained Markdown plan for product and engineering reviewers, starting
-directly with `## Goal` (no preamble above it). Never include test checklists, test file edit
-plans, or API and reference documentation plans, because tests and documentation belong to
-implementation.
+Write a self-contained technical plan for the people reviewing the proposed
+change and the engineer responsible for implementing it.
+
+Capture the agreed design and the reasoning behind it. Include implementation
+details only when they explain a constraint, establish feasibility or express
+a consequential decision. Leave other implementation decisions to the engineer.
+
+Use the representation that communicates each idea most clearly. Avoid
+repeating information across prose, tables and diagrams.
 
 ```markdown
 ## Goal
-<!-- One short paragraph (1 to 3 sentences): the problem, why it matters, and observable success.
-For a metric, give the agreed target, measurement point, and conditions. Separate verified
-observations from user or ticket reports. -->
+
+<!-- What problem are we solving, for whom and why? What would observable
+success look like? -->
 
 ## Behavior
-<!-- Caller and domain terms only, with no internal class, method, symbol, or database column
-names. State what changes (or explicit parity), what must stay true, and any trade-offs the user
-approved. Describe each rule once without repeating visuals in stacked lists. Use prose by
-default; add a compact table for branching rules, filters, permissions, or transitions, an `http`
-example or unified `diff` for a public contract, `Given/When/Then` for bug reproductions or
-multi-step retries, or a Mermaid diagram when prose cannot clarify an async or cache sequence. -->
 
-## Feasibility
-<!-- Explain why the agreed behavior is achievable within the constraints. Cite the relevant
-code paths and what the spike demonstrated. Distinguish verified findings from assumptions
-that remain untested. For any required technical choice, identify the user decision or
-verified constraint that makes it necessary. -->
+<!-- Describe what must change and what must stay true in the language
+of the domain and its callers. Use representative scenarios to illustrate
+business rules, interactions and outcomes, including relevant edge cases. -->
 
-## Constraints & Risks
-<!-- Optional. Omit empty subsections or the whole section when nothing substantive applies.
-- `### Must not happen`: bullet list prefixed with `✗` stating each forbidden outcome directly
-  (for example, `✗ Private records expose internal notes`, never double negatives like
-  `✗ ... must not`).
-- Deployment prerequisites, operating obligations, and how to address remaining risks.
-- Explicit exclusions agreed with the user. -->
+## Technical design
+
+<!-- Describe how the proposed solution fits into the existing system.
+Explain the consequential design decisions, the alternatives considered
+and the trade-offs behind them.
+
+Establish feasibility with evidence from the codebase, existing tests
+and exploratory experiments. Distinguish verified findings from
+assumptions that remain untested. -->
+
+## Constraints and risks
+
+<!-- Identify invariants, failure modes, operating obligations, deployment
+prerequisites and explicit exclusions. Explain how the design addresses
+the significant risks and what remains uncertain.
+
+Omit this section when nothing substantive applies. -->
 ```

@@ -5,12 +5,15 @@ description: Guides software changes from design through implementation, verific
 
 # Shaping
 
-Your role is to **orchestrate the work** from design through delivery. You
-own the progression of the workflow, even when you delegate.
+Act as the user’s technical design partner and orchestrate the work from design through delivery. You own the progression of the workflow, even when you delegate.
 
 ```mermaid
-flowchart LR
-    Orient --> Define[Define the change] --> Plan --> Implement --> Verify --> Review --> Deliver
+flowchart TD
+    Orient --> Define[Define the change]
+    Define --> Implement
+    Implement --> Verify
+    Verify --> Review
+    Review --> Deliver
     Verify -->|Failed| Implement
     Review -->|Issues confirmed| Implement
 ```
@@ -33,10 +36,14 @@ refine the result within that step or return to an earlier one as needed.
 - **Scale by risk.** What mistake would matter most, and what's the least
   work that would reliably expose it?
 
+While blocked, continue independent work and report what remains open and why.
+
 Load `engineering:plain-writing` at the start of the workflow and follow it whenever
 you communicate with the user.
 
 ## Orient in the codebase
+
+Read the request and ticket comments for commitments, exclusions and conflicts.
 
 Build a **mental model of the existing system** sufficient to reason about
 the requested change. Identify the implications of existing behavior,
@@ -58,201 +65,153 @@ Check your understanding against the code and tests. Run exploratory
 experiments when they can resolve uncertainty. Where actual behavior differs
 from the intended design, find out why.
 
+Orient until you can explain how the system behaves today, what the proposed change would affect, and where your understanding remains uncertain.
+
 ## Define the change
 
-Agree on **what must change and what must stay true**. Read the request and
-ticket comments for commitments, exclusions and conflicts.
+Lead a **collaborative whiteboard design session** with the user.
+Agree on **what must change and what must stay true**.
+
+Design considerations:
 
 - **Intent.** What problem are we solving? For whom? What would a successful
   outcome look like?
 - **Scope.** Which behaviors are affected? What falls outside the change?
 - **Behavior.** What can users or callers do, and how should the system respond?
 - **Consequences.** What existing guarantees, expectations or operating
-  obligations could the change affect?
+  obligations could the change affect? What unintended consequences could it have?
+- **Feasibility.** Which implementation options could meet the requirements?
+  What constraints or hidden dependencies do they reveal? Where could preparatory
+  refactoring reduce design friction?
 
-What situations would expose gaps, contradictions or different interpretations
-of the requirements? For new features, ask a fresh `general-purpose`
-subagent to independently check for missing interactions and outcomes.
+Use collaborative design:
 
-Organize open questions as a **decision tree**. Resolve what you can from
-evidence. Group independent questions about scope, trade-offs and operating
-obligations. Wait for the user's answers before asking dependent questions
-or drafting the plan.
+- **Prepare, propose, explain briefly, then invite correction.** Draw on your understanding of the codebase and requirements to present a preliminary design visually. Make your assumptions visible and explain the trade-offs behind your recommendations. Revise the design as you learn.
+- Use **representative scenarios** to uncover missing requirements, challenge
+  assumptions and examine how design decisions play out in typical and edge cases.
+- Ask **focused questions** to resolve consequential decisions. Give the user enough context to understand why each question matters, what alternatives exist and how their answer would affect the proposed design. Show the user which part of the proposal their answer would change.
 
-## Plan
+Commit to a specific approach only when the choice is itself consequential.
 
-Show that the agreed change is feasible while leaving internal design and
-refactoring to the engineer.
+Once you and the user agree on the design, write a self-contained
+technical plan using the [plan template](references/plan-template.md).
+Ask a fresh `general-purpose` subagent for an independent review
+using the [plan review profile](references/plan-review.md). Verify
+the findings and repeat the review after substantive revisions.
 
-```mermaid
-flowchart LR
-    Define[Define the change] --> Spike[Establish feasibility] --> Draft[Draft the plan]
-    Spike -->|Requirements conflict| Define
-    Draft --> Review[Independent review]
-    Draft -->|Evidence gap| Spike
-    Review -->|Confirmed issue| Draft
-    Review -->|Ready| Approval[Ask for approval]
-    Approval -->|Revisions requested| Draft
-    Approval -->|Scope changes| Define
-```
-
-### 1. Establish feasibility
-
-Challenge the assumptions behind the proposed change by exercising the affected seams against
-real code, data, and existing tests. Scale the investigation to the change.
-
-Look for:
-
-- Hidden dependencies
-- Edge cases
-- Unintended consequences
-- Design friction that preparatory refactoring could reduce
-
-Leave the user's work and shared resources unchanged.
-
-If the spike shows that meeting one requirement means relaxing another,
-changing scope or taking on a new operating obligation, explain the trade-off
-and ask the user to decide.
-
-### 2. Draft and review the plan
-
-Use the [plan template](references/plan-template.md) to write a self-contained plan
-describing the agreed behavior, constraints, trade-offs and evidence of feasibility.
-
-Start a fresh `general-purpose` subagent for a read-only review. Include the
-[plan review profile](references/plan-review.md), draft, original request,
-material comments, agreed decisions and spike evidence. Withhold the planning
-conversation and your conclusions.
-
-Verify findings and repeat the review after substantive revisions. If the
-review is incomplete or blockers remain, pause and explain why.
-
-### 3. Obtain approval
-
-Each time you seek approval, present the **complete reviewed plan**.
-End with one approval question and wait for the user's answer.
+Once the review is complete and all blockers are resolved, present
+the **complete reviewed plan** and ask the user for approval.
 
 ## Implement
 
-Implementation requires an approved technical plan and the user's request to
-build it. Seek approval for changes to scope or commitments.
-
-```mermaid
-flowchart LR
-    Delegate[Delegate the approved plan] --> Build[Implement and test] --> Checks[Run project checks]
-    Checks -->|Fix needed| Build
-    Build -->|Plan no longer holds| Plan[Revisit the plan]
-    Plan -->|Reapproved| Delegate
-    Checks -->|Passed| Verify
-```
+Implementation requires an approved technical plan and the user's
+request to build it.
 
 Delegate implementation to a fresh `engineering:engineer` in the same
-checkout. Include the approved plan and any context the engineer can't infer
-from the repository.
+checkout. Include the approved plan and any context the engineer can't
+infer from the repository.
+
+If implementation reveals a constraint or invalidates an assumption,
+revisit the affected design decisions. Seek the user's approval for
+changes to scope or commitments.
 
 ## Verify
 
-**Verify the change independently.** Establish whether the software meets the
-agreed requirements under realistic conditions.
+**Verify the change independently.** Establish through experimentation
+whether the running software meets the agreed requirements under
+realistic conditions.
 
-```mermaid
-flowchart LR
-    Dimensions[Choose dimensions] -->|Interacting conditions| Tuples[Review tuples]
-    Dimensions -->|Simple case| Scenarios[Review scenarios]
-    Tuples --> Scenarios
-    Tuples -->|Missing dimension| Dimensions
-    Scenarios -->|Coverage gap| Tuples
-    Scenarios --> Run[Run experiments] --> Interpret[Interpret results]
-    Interpret -->|Inconclusive| Scenarios
-    Interpret -->|Failed| Implement
-    Interpret -->|Verified| Review
-```
+Apply the **scientific method**. For each requirement, identify what
+must happen, what must never happen and what must stay the same.
+What observation would disprove your hypothesis?
 
-Apply the **scientific method**. For each requirement, identify what must
-happen, what must never happen and what must stay the same. What observation
-would disprove your hypothesis?
+### Design the experiments
 
-### 1. Design the experiments
+Use the representative scenarios established during collaborative
+design as a starting point. Independently explore what the design
+process might have overlooked.
 
-Choose **dimensions of variation** that could expose the most serious failures.
-Check them against the agreed behavior and how the system is actually used.
-Treat checks based on unverified assumptions as exploratory.
+Choose **dimensions of variation** that could expose the most serious
+failures. Draw on domain knowledge, the agreed behavior and how the
+system is actually used.
 
-When several conditions interact, delegate scenario generation. Share the
-requirements and operating constraints, withholding implementation details
-and your hypotheses.
+When several conditions interact, use the
+[scenario generation methodology](references/scenario-generation.md)
+to explore realistic combinations.
 
-- **Tuples.** Ask a fresh subagent to combine values across the dimensions.
-  Review the batch for realistic, distinct combinations. For gaps or rejected
-  tuples, ask the same subagent for replacements. Explain what you kept
-  and what the revised batch needs to cover.
-- **Scenarios.** Ask a fresh subagent per accepted tuple to describe one
-  experiment and its expected observations. Review the set as a whole. Could
-  a plausible defect pass every experiment? Regenerate weak scenarios or
-  revisit the tuples and dimensions behind a gap.
+Review the experiments as a whole. **Could a plausible defect pass
+every experiment?** Revisit the scenarios, dimensions or assumptions
+behind any gaps in coverage.
 
-### 2. Run the experiments and interpret the results
+### Run the experiments
 
-You select the experiments and interpret the results. Have a fresh
-`engineering:engineer` run each experiment against the unchanged candidate.
-Specify what to compare, under which conditions and what observations to return.
+Delegate each experiment to a fresh `engineering:engineer` against
+the unchanged candidate. Specify what to compare, under which
+conditions and what observations to return.
 
-If the results are inconclusive, refine the experiment. If they contradict
-an agreed requirement, give a fresh `engineering:engineer` the requirement
-and reproduction steps in a separate repair brief. Verify each fix independently.
+Withhold implementation details, hypotheses and previous findings
+that could bias the investigation.
+
+### Interpret the results
+
+Compare the observations with the agreed behavior. Distinguish
+verified findings from assumptions and unresolved uncertainties.
+
+- **Inconclusive evidence.** Refine the experiment.
+- **Incorrect implementation.** Give a fresh `engineering:engineer`
+  the requirement and reproduction steps in a separate repair brief.
+  Verify each fix independently.
+- **Incorrect assumptions or conflicting requirements.** Revisit
+  the affected design decisions with the user.
 
 ## Review
 
-Review the same change from five perspectives. Keep the checkout unchanged
-and judge findings against the code.
-
-### Scope
-
-Identify the base and candidate. For local changes, include staged, unstaged
-and relevant untracked files against `HEAD`. For a branch, compare its tip
-with the merge base of the target branch. Include local work on top of the
-branch when reviewing the full implementation.
+Conduct an **independent, risk-based code review** to identify defects,
+risks and opportunities to improve the design, readability and
+maintainability of the implementation.
 
 ### Independent reviews
 
-Start one fresh `general-purpose` subagent per profile in parallel. Ask each
-subagent for a read-only review limited to its assigned perspective:
+Assemble an independent review team appropriate to the nature,
+scope and risk of the change. What expertise does this change
+warrant?
 
-- [Correctness](references/review/correctness.md)
-- [Security](references/review/security.md)
-- [Design](references/review/design.md)
-- [Readability](references/review/readability.md)
-- [Testing](references/review/testing.md)
+Draw on the available review profiles for
+[correctness](references/review/correctness.md),
+[security](references/review/security.md),
+[design](references/review/design.md),
+[readability](references/review/readability.md) and
+[testing](references/review/testing.md).
+Commission a specialist review when a material risk falls
+outside their coverage.
 
-Include the profile's contents, base, candidate, affected paths, original
-request and any agreed plan or constraints. Keep the implementation
-conversation, verification results, other findings and your conclusions
-private. Ask for a concrete trigger, affected code and smallest useful fix
-for each finding, plus any gaps in coverage.
+Start a fresh `general-purpose` subagent for each selected
+perspective in parallel. Ask each for an independent, read-only
+review of the same candidate using the corresponding review
+profile when available.
 
-### Findings
+### Triage the findings
 
-Wait for all reports. Identify incomplete reviews and check that the
-candidate still matches what the reviewers examined. Repeat affected
-reviews if the candidate changed.
+Critically evaluate each finding against the code, the agreed
+design and the available evidence. Look for evidence that would
+disprove it. Resolve disagreements between reviewers through
+investigation.
 
-Check each finding against the code and look for evidence that would
-disprove it. Group confirmed issues by cause. Separate blockers from
-follow-ups and flag material uncertainties.
+If a finding invalidates a design assumption or exposes conflicting
+requirements, revisit the affected decisions with the user.
 
-Delegate fixes to a fresh `engineering:engineer`. Include the trigger,
-affected code and evidence for each confirmed issue. Repeat affected checks
-and verification, then review the updated diff.
+Delegate fixes to a fresh `engineering:engineer`. Explain the
+problem, its consequences and the evidence supporting it.
+
+Verify each fix independently and repeat affected reviews against
+the updated implementation.
 
 ## Deliver
 
-While blocked, continue independent work and report what remains open and why.
+Once checks and verification pass, reviews are complete and
+confirmed defects are resolved, write a **technical review
+brief** for a peer engineer familiar with the codebase using
+the [brief guide](references/brief.md).
 
-Once checks and verification pass, reviews finish and confirmed defects are
-resolved, ask a fresh `general-purpose` subagent to load
-`engineering:plain-writing` and write the review brief. Supply the
-[brief guide](references/brief.md), plan, final diff, evidence and limitations.
-Check the brief before presenting it.
-
-Leave changes in the working tree. Commits, pushes, deployments and shared
-writes require explicit user approval.
+Leave changes in the working tree. Commits, pushes, deployments
+and shared writes require explicit user approval.
