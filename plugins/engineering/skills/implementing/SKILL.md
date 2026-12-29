@@ -121,6 +121,9 @@ Treat tests as **executable specifications** of observable behavior. Exercise th
 through public interfaces. A good test fails when the behavior breaks and survives changes
 to the implementation.
 
+Prefer real collaborators by default, with test doubles reserved for awkward, slow, or
+external boundaries.
+
 When designing tests, ask yourself:
 
 - **Contract fidelity:** What does the contract require, prohibit or leave open? Would the tests
