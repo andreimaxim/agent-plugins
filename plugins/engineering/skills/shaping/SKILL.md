@@ -109,7 +109,8 @@ Use a concrete, representative scenario to answer these four questions:
    why it matters and what success would look like for them.
 2. **How does it work today?** Show the relevant parts of the system using
    visuals that fit the problem. Trace the scenario through them to show
-   where the current behavior falls short.
+   where and why the current behavior falls short. Distinguish established
+   causes from hypotheses.
 3. **What do you propose to change?** Show your recommendation against the
    same view. Make clear what changes for users or callers, which
    guarantees must hold and what falls outside the scope of the change.
@@ -118,10 +119,9 @@ Use a concrete, representative scenario to answer these four questions:
    the same scenario. Explain who would notice each trade-off and what
    evidence would change your recommendation.
 
-Before presenting, check that your visuals carry the consequential choices
-and prose only explains what they cannot convey. Leave out details
-inconsequential to the proposal. Keep implementation choices open unless
-they affect the agreed behavior, risks or operating constraints.
+Make the consequential choices and their effects visible.
+Leave implementation decisions to the engineer unless they affect
+agreed behavior, risks or operating constraints.
 
 **Invite challenge.** Make your assumptions visible. Use additional
 scenarios and edge cases to expose missing requirements or unintended
