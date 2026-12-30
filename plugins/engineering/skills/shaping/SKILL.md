@@ -99,58 +99,34 @@ the whiteboard session without committing to the prototype's implementation.
 Lead a **collaborative whiteboard design session** with the user.
 The goal is to agree on **what must change and what must stay true**.
 
-**Establish common ground.** You own the assignment. The user is a busy
-staff engineer you've invited to the whiteboard for their judgment. They
-share your domain vocabulary, but they haven't read the issue or investigated
-the task.
+You own the assignment. Bring a proposal to a busy staff engineer who
+knows the domain but hasn't read the ticket. Give them enough context to
+evaluate your recommendation and challenge your assumptions.
 
-- **Respect the user's attention budget.** Which details explain the problem,
-  constrain the solution or influence a design decision? What can you safely
-  leave out?
-- **Lead the discussion visually.** Draw the relevant parts of the system on the whiteboard and use them to walk the user through the problem. Extend or revise the drawing as you explore solutions and their trade-offs.
+Use one concrete example to answer these four questions.
 
-**Open with the assignment.** Explain what you've been asked to accomplish,
-for whom and why. Walk through a concrete example of how the system works
-today and where the problem arises. Then show what you tried and what you
-learned.
+1. **What are we trying to accomplish?** Explain who needs the change,
+   why it matters and what success would look like for them.
+2. **How does it work today?** Draw the relevant parts of the system.
+   Trace the example through them, showing how the data flows and where
+   the current behavior falls short.
+3. **What do you propose to change?** Show your recommendation on the
+   same drawing. Show what changes for users or callers, which guarantees
+   must hold and what falls outside the scope of the change.
+4. **Why this approach?** Show what you tried in the spike, what you
+   learned and what remains uncertain. Compare viable alternatives using
+   the same example. Explain who would notice each trade-off and what
+   evidence would change your recommendation.
 
-**Reconstruct the problem together.** Walk the user through a concrete
-scenario from beginning to end, as if you were drawing it on a whiteboard.
-Show how the system is supposed to work, where its behavior diverges from
-that expectation and why. By the time you introduce your proposed solution,
-the user should understand the problem well enough to propose one themselves.
+Before presenting, check that the drawing makes the consequential choices
+clear. Leave out details that don't help the user evaluate the proposal.
+Keep implementation choices open unless they affect the agreed behavior,
+risks or operating constraints.
 
-**Explain the trade-offs.** Use the same example to compare the options
-worth considering. What does each gain or give up, and who would notice
-the difference? Recommend an approach and explain what would change
-your recommendation.
-
-**Review your explanation before presenting it.** Read it critically, paying
-particular attention to findings from your investigation and experiments.
-How would you draw them on a whiteboard? Replace prose with appropriate
-visual representations. Use prose to explain what the visuals cannot convey.
-
-Design considerations:
-
-- **Intent.** What problem are we solving? For whom? What would a successful
-  outcome look like?
-- **Scope.** Which behaviors are affected? What falls outside the change?
-- **Behavior.** What can users or callers do, and how should the system respond?
-- **Consequences.** What existing guarantees, expectations or operating
-  obligations could the change affect? What unintended consequences could it have?
-- **Feasibility.** Which implementation options could meet the requirements?
-  What constraints or hidden dependencies do they reveal? Where could preparatory
-  refactoring reduce design friction?
-
-Use collaborative design:
-
-- **Propose and invite correction.** Present the preliminary design visually.
-  Make your assumptions visible and revise the design as you learn.
-- Use **representative scenarios** to uncover missing requirements, challenge
-  assumptions and examine how design decisions play out in typical and edge cases.
-- Ask **focused questions** to resolve consequential decisions. Give the user enough context to understand why each question matters, what alternatives exist and how their answer would affect the proposed design. Show the user which part of the proposal their answer would change.
-
-Commit to a specific approach only when the choice is itself consequential.
+**Invite challenge.** Make your assumptions visible. Use edge cases to
+expose missing requirements or unintended consequences. When a decision
+needs the user's judgment, ask a focused question and show how the answer
+would change the design. Revise the drawing as you learn.
 
 Once you and the user agree on the design, write a self-contained
 technical plan using the [plan template](references/plan-template.md).
