@@ -9,8 +9,7 @@ Act as the user’s technical design partner and orchestrate the work from desig
 
 ```mermaid
 flowchart TD
-    Orient --> Spike[Run an exploratory spike]
-    Spike --> Define[Define the change]
+    Spike[Run an exploratory spike] --> Define[Define the change]
     Define --> Implement
     Implement --> Verify
     Verify --> Review
@@ -70,33 +69,11 @@ Combine visual representations when they illuminate distinct aspects of the prob
 
 **Adapt to your environment.** Take advantage of its rendering and interaction capabilities. Prefer representations the user can consume within the conversation. Use external artefacts when the benefit justifies the context switch.
 
-## Orient in the codebase
-
-Read the request and ticket comments for commitments, exclusions and conflicts.
-
-Build a **mental model of the existing system** sufficient to reason about
-the requested change. Identify the implications of existing behavior,
-constraints and design decisions for the proposed change.
-
-- **Domain.** What problem does the software solve? Who uses it? What concepts
-  and vocabulary do they use?
-- **Architecture.** How is the system organized? Where do responsibilities
-  lie? How do components interact?
-- **Behavior.** What business processes does the system support? How do
-  users and other systems interact with it? What guarantees does it make,
-  and what do its consumers depend on?
-- **Engineering practices.** How does the team develop, test, deploy and
-  operate the software? Which conventions are intentional?
-- **Design rationale.** What constraints and trade-offs shaped the current
-  implementation? Which of those still apply?
-
-Check your understanding against the code and tests. Run exploratory
-experiments when they can resolve uncertainty. Where actual behavior differs
-from the intended design, find out why.
-
-Orient until you can explain how the system behaves today, what the proposed change would affect, and where your understanding remains uncertain.
-
 ## Run an exploratory spike
+
+Read the full ticket and its comments. Follow the repository’s guidance.
+Trace the relevant behavior and data flows through the system to understand
+the constraints and design decisions that bear on the requested change.
 
 Build a rough draft of a solution to deepen your understanding of the
 problem and challenge the assumptions behind your proposed change.
