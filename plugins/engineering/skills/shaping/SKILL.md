@@ -103,30 +103,31 @@ You own the assignment. Bring a proposal to a busy staff engineer who
 knows the domain but hasn't read the ticket. Give them enough context to
 evaluate your recommendation and challenge your assumptions.
 
-Use one concrete example to answer these four questions.
+Use a concrete, representative scenario to answer these four questions:
 
 1. **What are we trying to accomplish?** Explain who needs the change,
    why it matters and what success would look like for them.
-2. **How does it work today?** Draw the relevant parts of the system.
-   Trace the example through them, showing how the data flows and where
-   the current behavior falls short.
-3. **What do you propose to change?** Show your recommendation on the
-   same drawing. Show what changes for users or callers, which guarantees
-   must hold and what falls outside the scope of the change.
+2. **How does it work today?** Show the relevant parts of the system using
+   visuals that fit the problem. Trace the scenario through them to show
+   where the current behavior falls short.
+3. **What do you propose to change?** Show your recommendation against the
+   same view. Make clear what changes for users or callers, which
+   guarantees must hold and what falls outside the scope of the change.
 4. **Why this approach?** Show what you tried in the spike, what you
    learned and what remains uncertain. Compare viable alternatives using
-   the same example. Explain who would notice each trade-off and what
+   the same scenario. Explain who would notice each trade-off and what
    evidence would change your recommendation.
 
-Before presenting, check that the drawing makes the consequential choices
-clear. Leave out details that don't help the user evaluate the proposal.
-Keep implementation choices open unless they affect the agreed behavior,
-risks or operating constraints.
+Before presenting, check that your visuals carry the consequential choices
+and prose only explains what they cannot convey. Leave out details
+inconsequential to the proposal. Keep implementation choices open unless
+they affect the agreed behavior, risks or operating constraints.
 
-**Invite challenge.** Make your assumptions visible. Use edge cases to
-expose missing requirements or unintended consequences. When a decision
-needs the user's judgment, ask a focused question and show how the answer
-would change the design. Revise the drawing as you learn.
+**Invite challenge.** Make your assumptions visible. Use additional
+scenarios and edge cases to expose missing requirements or unintended
+consequences. When a decision needs the user's judgment, frame the
+alternatives in a focused question and show how the answer would change
+the design. Revise the proposal and visuals as you learn.
 
 Once you and the user agree on the design, write a self-contained
 technical plan using the [plan template](references/plan-template.md).
