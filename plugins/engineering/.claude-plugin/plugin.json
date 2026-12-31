@@ -1,7 +1,8 @@
 {
   "name": "engineering",
+  "version": "1.0.0",
   "displayName": "Engineering Skills",
-  "description": "Skills and agents for planning, implementing, verifying and reviewing changes, writing and designing evaluations.",
+  "description": "Plan and build features, review code, write documentation and prompts, and design AI evals.",
   "author": {
     "name": "Andrei Maxim",
     "url": "https://github.com/andreimaxim"

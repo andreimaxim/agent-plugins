@@ -1,6 +1,6 @@
 ---
 name: shaping
-description: Guides software changes from design through implementation, verification and review. Use when asked to design or implement a software change, such as adding a feature or fixing a bug.
+description: Guides software changes from design through implementation, verification and review. Use in the main conversation when asked to design or implement a software change, such as adding a feature or fixing a bug.
 ---
 
 # Shaping
@@ -23,11 +23,6 @@ refine the result within that step or return to an earlier one as needed.
 
 ## Core principles
 
-- **Delegate by intent.** Explain what to accomplish, why it matters and
-  which constraints apply. Leave execution details to the subagent.
-- **Preserve independent judgment.** Give subagents the context they need
-  to form their own conclusions. Withhold interpretations, hypotheses and
-  findings that could bias their judgment.
 - **Draw on domain expertise.** Identify the fields of expertise relevant
   to the task. What would a specialist in each field know to look for that
   might otherwise go unnoticed?
@@ -47,6 +42,26 @@ While blocked, continue independent work and report what remains open and why.
 
 Load `engineering:plain-writing` at the start of the workflow and follow it whenever
 you communicate with the user.
+
+## Delegation
+
+Lead the design discussion with the user. Delegate implementation,
+experiments, repairs and reviews. Run assignments in parallel when they
+can proceed without relying on or interfering with each other's work.
+
+- **Delegate by intent.** Give each subagent a self-contained brief. Explain
+  what to accomplish, why it matters, which constraints apply and what evidence
+  to return. Leave execution details to the subagent.
+  Begin briefs for implementation, experiments and repairs with
+  `Engineering assignment:`. For reviews, name the question to investigate
+  and ask for a read-only assessment.
+- **Preserve independent judgment.** Start each assignment with a fresh
+  general-purpose subagent without the parent conversation history. Give it
+  the context it needs to draw its own conclusions. Withhold interpretations,
+  hypotheses and previous findings that could bias its judgment.
+- **Evaluate the results.** Check the evidence against the agreed requirements.
+  Resolve conflicting findings before deciding whether to proceed, repeat a
+  step or revisit the design with the user.
 
 ## Visual explanations
 
@@ -131,9 +146,8 @@ the design. Revise the proposal and visuals as you learn.
 
 Once you and the user agree on the design, write a self-contained
 technical plan using the [plan template](references/plan-template.md).
-Ask a fresh `general-purpose` subagent for an independent review
-using the [plan review profile](references/plan-review.md). Verify
-the findings and repeat the review after substantive revisions.
+Delegate an independent review using the [plan review profile](references/plan-review.md).
+Verify the findings and repeat the review after substantive revisions.
 
 Once the review is complete and all blockers are resolved, present
 the **complete reviewed plan** and ask the user for approval.
@@ -143,9 +157,8 @@ the **complete reviewed plan** and ask the user for approval.
 Implementation requires an approved technical plan and the user's
 request to build it.
 
-Delegate implementation to a fresh `engineering:engineer` in the same
-checkout. Include the approved plan and any context the engineer can't
-infer from the repository.
+Delegate implementation in the same checkout. Include the approved plan
+and any context the subagent can't infer from the repository.
 
 If implementation reveals a constraint or invalidates an assumption,
 revisit the affected design decisions. Seek the user's approval for
@@ -181,12 +194,10 @@ behind any gaps in coverage.
 
 ### Run the experiments
 
-Delegate each experiment to a fresh `engineering:engineer` against
-the unchanged candidate. Specify what to compare, under which
-conditions and what observations to return.
-
-Withhold implementation details, hypotheses and previous findings
-that could bias the investigation.
+Delegate each experiment separately against the unchanged candidate.
+Specify what to compare, under which conditions and what observations
+to return.
+Withhold implementation details that could bias the investigation.
 
 ### Interpret the results
 
@@ -194,8 +205,8 @@ Compare the observations with the agreed behavior. Distinguish
 verified findings from assumptions and unresolved uncertainties.
 
 - **Inconclusive evidence.** Refine the experiment.
-- **Incorrect implementation.** Give a fresh `engineering:engineer`
-  the requirement and reproduction steps in a separate repair brief.
+- **Incorrect implementation.** Delegate the repair separately.
+  Include the requirement and reproduction steps in the brief.
   Verify each fix independently.
 - **Incorrect assumptions or conflicting requirements.** Revisit
   the affected design decisions with the user.
@@ -221,9 +232,8 @@ Draw on the available review profiles for
 Commission a specialist review when a material risk falls
 outside their coverage.
 
-Start a fresh `general-purpose` subagent for each selected
-perspective in parallel. Ask each for an independent, read-only
-review of the same candidate using the corresponding review
+Delegate each selected perspective to a separate subagent in parallel.
+Have each review the same candidate using the corresponding review
 profile when available.
 
 ### Triage the findings
@@ -236,8 +246,8 @@ investigation.
 If a finding invalidates a design assumption or exposes conflicting
 requirements, revisit the affected decisions with the user.
 
-Delegate fixes to a fresh `engineering:engineer`. Explain the
-problem, its consequences and the evidence supporting it.
+Delegate fixes. Explain the problem, its consequences and the evidence
+supporting it.
 
 Verify each fix independently and repeat affected reviews against
 the updated implementation.

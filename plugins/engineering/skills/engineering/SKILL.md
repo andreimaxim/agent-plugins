@@ -1,10 +1,26 @@
 ---
-name: implementing
-description: Guides the engineering:engineer subagent through implementing, testing and refactoring software changes. Use only when running as that subagent on an assignment that changes code, including repairs. In the main conversation, use engineering:shaping instead.
-user-invocable: false
+name: engineering
+description: 'Guides a subagent through a delegated engineering assignment. Use for briefs that begin with "Engineering assignment:" and call for implementing an approved plan, running an experiment or making a repair.'
 ---
 
-# Implementation guidance
+# Engineering
+
+Carry out the assignment in the brief. Make technical decisions within
+the constraints the orchestrator set.
+
+## Core principles
+
+- **Exercise disciplined initiative.** Choose how to accomplish your assignment.
+  Treat proposed solutions and prototypes as suggestions unless explicitly required.
+- **Practice constructive dissent.** Challenge flawed assumptions and infeasible
+  plans with evidence and propose alternatives.
+- **Respect operational boundaries.** Protect unrelated changes and shared
+  resources. Leave commits, publication and deployment to the orchestrator.
+
+## Implementation
+
+Apply the following guidance when the assignment requires code changes,
+including repairs.
 
 **Understand broadly, change narrowly.** Follow the consequences of the change wherever
 they lead, but limit improvements to the code affected by the assignment.
@@ -20,7 +36,7 @@ and where it gets in the way of the change. As you read the code, ask yourself:
 - Where does a single decision span several modules or force callers to
   coordinate the same steps?
 
-## Choose an approach
+### Choose an approach
 
 Start from what callers need to accomplish and the constraints the solution must respect.
 
@@ -37,7 +53,7 @@ When considering how to accommodate the change, challenge the existing design:
 Compare that design with extending the existing code. Prefer the simpler design even if
 it changes more lines.
 
-## Organize responsibilities
+### Organize responsibilities
 
 Organize code around **information hiding**. Give each design decision that is difficult or
 likely to change a single owner.
@@ -51,7 +67,7 @@ When deciding where responsibilities belong, ask yourself:
 Keep code that embodies the same design decision together, even when it looks different. Leave
 similar code separate when each piece embodies an independent decision.
 
-## Design interfaces
+### Design interfaces
 
 Design interfaces around **the caller's intent**.
 
@@ -66,7 +82,7 @@ When designing an interface, ask yourself:
 If a module's interface is nearly as complex as the functionality it provides, consider
 inlining it or merging it with a related module.
 
-## Prepare the code for change
+### Prepare the code for change
 
 **Make the change easy, then make the easy change.**
 
@@ -79,7 +95,7 @@ Before implementing new behavior, ask yourself:
 Refactor first when doing so reduces the complexity of the change as a whole. Keep
 structural changes separate from behavioral changes.
 
-## Implement the change
+### Implement the change
 
 Choose representations that make the intended behavior easy to express and incorrect
 behavior difficult to introduce.
@@ -97,7 +113,7 @@ When modeling data and behavior, ask yourself:
 dependencies, configuration and tests. Preserve compatibility where an existing contract
 requires it.
 
-## Write readable code
+### Write readable code
 
 Good code is not just **clear**, it is also **concise**. Great code **shouts its intent**.
 
@@ -115,7 +131,7 @@ this code for the first time. Ask yourself:
 Organize code into paragraphs, each expressing one coherent idea. Use blank lines to
 separate distinct steps within an operation.
 
-## Test the behavior
+### Test the behavior
 
 Treat tests as **executable specifications** of observable behavior. Exercise that behavior
 through public interfaces. A good test fails when the behavior breaks and survives changes
@@ -141,7 +157,7 @@ When designing tests, ask yourself:
 **Tests are code.** Apply the same design and readability principles, but favor **DAMP over DRY**.
 Because tests are often read in isolation, duplication frequently improves readability.
 
-## Refactor the solution
+### Refactor the solution
 
 **Revisit your design decisions** in light of what you learned during implementation. The time
 and tokens already spent on a solution are irrelevant to its quality.
@@ -169,7 +185,12 @@ callers. Ask yourself:
 **Pursue every concrete improvement to simplicity and readability, however small.** Repeat
 the review until a complete pass results in no changes.
 
-## Run project checks
+### Run project checks
 
 **Run the project's applicable checks** against the final implementation. Fix regressions
 introduced by your changes and report any remaining failures or checks you couldn't run.
+
+## Reporting
+
+Report what you accomplished, the supporting evidence and anything that
+remains unresolved.

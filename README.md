@@ -26,7 +26,7 @@ It's recommended to turn on auto-update, which is off by default for marketplace
 
 ## Develop
 
-Edit the skills and agents directly in the [Claude Code plugin](plugins/engineering/). To try local edits in Claude Code, install the plugin from your checkout:
+Edit the [skills](plugins/engineering/skills/) directly. To try local edits in Claude Code, install the plugin from your checkout:
 
 ```bash
 claude plugin marketplace add ./
@@ -35,4 +35,4 @@ claude plugin install engineering@andreimaxim
 
 ## Updates from `main`
 
-Claude Code uses the Git commit as the plugin version. Push changes to `main` without bumping a version or creating a tag. Users who enable auto-update receive the changes the next time Claude Code checks for updates.
+For each release, bump `version` to the same value in the [Claude Code manifest](plugins/engineering/.claude-plugin/plugin.json) and the [Agent Plugins manifest](plugins/engineering/plugin.json). Claude Code skips updates from GitHub when the version stays the same.
