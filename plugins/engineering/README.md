@@ -18,6 +18,5 @@ During `shaping`, Claude starts a fresh general-purpose subagent for each implem
 | [`naming-things`](skills/naming-things/SKILL.md) | Suggests clearer names for code, documentation and domain concepts. |
 | [`uncovering-blind-spots`](skills/uncovering-blind-spots/SKILL.md) | Challenges assumptions and identifies questions that could change how you approach a problem. |
 | [`plain-writing`](skills/plain-writing/SKILL.md) | Writes and edits messages, documents and interface text in plain language. |
-| [`building-skills`](skills/building-skills/SKILL.md) | Creates and evaluates reusable skills, including when Claude should use them. |
 | [`writing-prompts`](skills/writing-prompts/SKILL.md) | Writes and revises instructions for skills, system prompts and subagent briefs. |
 | [`generating-scenarios`](skills/generating-scenarios/SKILL.md) | Generates varied, realistic user requests for AI evaluations. |
