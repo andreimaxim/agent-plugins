@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "engineering",
-  "version": "1.0.0",
-  "description": "Plan and build features, review code, write documentation and prompts, and design AI evals.",
+  "version": "2.0.0",
+  "description": "Plan and build features, review code, and write documentation.",
   "author": {
     "name": "Andrei Maxim",
     "url": "https://github.com/andreimaxim"

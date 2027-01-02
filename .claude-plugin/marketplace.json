@@ -9,6 +9,10 @@
     {
       "name": "engineering",
       "source": "./plugins/engineering"
+    },
+    {
+      "name": "agent-design",
+      "source": "./plugins/agent-design"
     }
   ]
 }

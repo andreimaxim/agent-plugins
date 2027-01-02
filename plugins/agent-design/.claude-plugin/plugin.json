@@ -1,0 +1,10 @@
+{
+  "name": "agent-design",
+  "version": "1.0.0",
+  "displayName": "Agent Design",
+  "description": "Build skills, write prompts, and generate scenarios for agent evaluations.",
+  "author": {
+    "name": "Andrei Maxim",
+    "url": "https://github.com/andreimaxim"
+  }
+}

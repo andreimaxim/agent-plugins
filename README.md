@@ -1,12 +1,14 @@
 # Agent Plugins
 
-These [agent skills](#skills) help software engineers with everyday tasks, from tracking down a bug to choosing a clearer name for a method.
+The [skills](#skills) come in two plugins. Use `engineering` to plan, implement and review software changes. Use `agent-design` to build skills, write prompts and generate evaluation scenarios.
 
 Start a new session in your project and describe the change in ordinary language. For example:
 
 > Our monitor gets a 500 from `/health?verbose=1` even though the tests are green. Can you fix it? Keep the plain `/health` response as it is. Please try it over HTTP too.
 
 ## Skills
+
+### `engineering`
 
 | Skill | Description |
 | :--- | :--- |
@@ -16,23 +18,33 @@ Start a new session in your project and describe the change in ordinary language
 | [`naming-things`](plugins/engineering/skills/naming-things/SKILL.md) | Suggests clearer names for code, documentation and domain concepts. |
 | [`uncovering-blind-spots`](plugins/engineering/skills/uncovering-blind-spots/SKILL.md) | Challenges assumptions and identifies questions that could change how you approach a problem. |
 | [`plain-writing`](plugins/engineering/skills/plain-writing/SKILL.md) | Writes and edits messages, documents and interface text in plain language. |
-| [`writing-prompts`](plugins/engineering/skills/writing-prompts/SKILL.md) | Writes and revises instructions for skills, system prompts and subagent briefs. |
-| [`generating-scenarios`](plugins/engineering/skills/generating-scenarios/SKILL.md) | Generates varied, realistic user requests for AI evaluations. |
+
+### `agent-design`
+
+| Skill | Description |
+| :--- | :--- |
+| [`building-skills`](plugins/agent-design/skills/building-skills/SKILL.md) | Creates and evaluates reusable skills, including when an agent should use them. |
+| [`writing-prompts`](plugins/agent-design/skills/writing-prompts/SKILL.md) | Writes and revises instructions for skills, system prompts and subagent briefs. |
+| [`generating-scenarios`](plugins/agent-design/skills/generating-scenarios/SKILL.md) | Generates varied, realistic user requests for AI evaluations. |
 
 ## Installation
 
+If you use `writing-prompts` or `generating-scenarios` from `engineering` 1.x, install `agent-design` when you upgrade. In Claude Code and Codex, change the `engineering:` prefix on those two skills to `agent-design:`. Antigravity uses the skill names without a prefix.
+
 ### Claude Code
 
-From the terminal:
+Run the command for each plugin you want:
 
 ```bash
 claude plugin install engineering --marketplace andreimaxim/agent-plugins
+claude plugin install agent-design --marketplace andreimaxim/agent-plugins
 ```
 
 Or inside Claude Code:
 
 ```text
 /plugin install engineering --marketplace andreimaxim/agent-plugins
+/plugin install agent-design --marketplace andreimaxim/agent-plugins
 ```
 
 To get automatic updates, run `/plugin`, open **Marketplaces**, select `andreimaxim` and choose **Enable auto-update**.
@@ -42,18 +54,21 @@ To get automatic updates, run `/plugin`, open **Marketplaces**, select `andreima
 #### ChatGPT desktop app
 
 1. Open **Plugins** and add `https://github.com/andreimaxim/agent-plugins` as a marketplace.
-2. Install `engineering` from the `andreimaxim` marketplace.
+2. Install `engineering`, `agent-design` or both from the `andreimaxim` marketplace.
 
-To refresh the list of available plugins from GitHub, open **Plugins** → **Marketplace** and click **Upgrade** next to `andreimaxim`. Refreshing the marketplace doesn't install `engineering` for you.
+To refresh the list of available plugins from GitHub, open **Plugins** → **Marketplace** and click **Upgrade** next to `andreimaxim`. Refreshing the marketplace doesn't install new plugins for you.
 
 #### Codex CLI
+
+Add the marketplace once, then run `codex plugin add` for each plugin you want:
 
 ```bash
 codex plugin marketplace add andreimaxim/agent-plugins
 codex plugin add engineering@andreimaxim
+codex plugin add agent-design@andreimaxim
 ```
 
-To update the plugin, run `codex plugin marketplace upgrade andreimaxim`, then run `codex plugin add engineering@andreimaxim` again.
+To update, run `codex plugin marketplace upgrade andreimaxim`, then repeat the `codex plugin add` command for each installed plugin.
 
 ### Google Antigravity
 

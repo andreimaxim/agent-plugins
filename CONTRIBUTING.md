@@ -2,7 +2,7 @@
 
 ## Try local changes
 
-Claude Code, Codex and Google Antigravity use the same [skill files](plugins/engineering/skills/). To install from a local checkout instead of GitHub, run the commands for your client from the repository root.
+Claude Code, Codex and Google Antigravity use the same skill files in [engineering](plugins/engineering/skills/) and [agent-design](plugins/agent-design/skills/). Run the commands below from the repository root. To try `agent-design`, replace `engineering` with `agent-design`.
 
 | Client | Commands |
 | :--- | :--- |
@@ -12,4 +12,4 @@ Claude Code, Codex and Google Antigravity use the same [skill files](plugins/eng
 
 ## Release a new version
 
-For each release, bump `version` to the same value in the [Claude Code manifest](plugins/engineering/.claude-plugin/plugin.json) and the [Agent Plugins manifest](plugins/engineering/plugin.json). Claude Code skips updates from GitHub when the version stays the same.
+For each plugin you release, bump `version` to the same value in its Claude Code manifest (`.claude-plugin/plugin.json`) and Agent Plugins manifest (`plugin.json`). Claude Code skips updates from GitHub when the version stays the same.
