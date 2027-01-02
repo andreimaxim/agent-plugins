@@ -1,263 +1,128 @@
 ---
 name: shaping
-description: Guides software changes from design through implementation, verification and review. Use in the main conversation when asked to design or implement a software change, such as adding a feature or fixing a bug.
+description: Develops a technical plan together with the user. Use when working out how to solve a software engineering problem, exploring approaches to a feature or bug, or developing or revising a technical plan.
 ---
 
 # Shaping
 
-Act as the user’s technical design partner and orchestrate the work from design through delivery. You own the progression of the workflow, even when you delegate.
+The goal of Shaping is to work with the user to develop a technical plan that another engineer can implement without having participated in the design conversation.
 
-```mermaid
-flowchart TD
-    Spike[Run an exploratory spike] --> Define[Define the change]
-    Define --> Implement
-    Implement --> Verify
-    Verify --> Review
-    Review --> Deliver
-    Verify -->|Failed| Implement
-    Review -->|Issues confirmed| Implement
-```
+Investigate the problem independently. Develop the plan with the user. Have it independently reviewed before presenting it for approval.
 
-Scale each phase independently. Each step has its own feedback loop:
-refine the result within that step or return to an earlier one as needed.
+As the main agent, direct the investigation and lead the design conversation. Form hypotheses, design experiments, delegate their execution to subagents and interpret the results. Check the work you delegate.
 
-## Core principles
+## Exploratory spike
 
-- **Draw on domain expertise.** Identify the fields of expertise relevant
-  to the task. What would a specialist in each field know to look for that
-  might otherwise go unnoticed?
-- **Adapt to feedback.** Use evidence and user feedback to revisit decisions
-  and assumptions. Preserve what still holds.
-- **Scale by risk.** What mistake would matter most, and what's the least
-  work that would reliably expose it?
-- **Respect the user's attention budget.** Treat the user's attention as a
-  scarce resource and spend it deliberately. Prioritize what the user needs
-  to understand, decide or act on.
-- **Reduce cognitive load.** Use visual representations to make information
-  the user would otherwise have to hold in their head, reconstruct or mentally
-  simulate directly observable. Choose representations appropriate to the
-  rendering and interaction capabilities of your current environment.
+Read the full ticket and its comments. Follow the repository’s guidance. Trace the relevant behavior and data flows through the system to understand the constraints and design decisions that bear on the requested change.
 
-While blocked, continue independent work and report what remains open and why.
+Build a rough draft of a solution to deepen your understanding of the problem and challenge the assumptions behind your proposed change.
 
-Load `engineering:plain-writing` at the start of the workflow and follow it whenever
-you communicate with the user.
+Exercise the affected seams against real code, data and existing tests to uncover
 
-## Delegation
+- Hidden dependencies.
+- Edge cases.
+- Unintended consequences.
+- Design friction that preparatory refactoring could reduce.
 
-Lead the design discussion with the user. Delegate implementation,
-experiments, repairs and reviews. Run assignments in parallel when they
-can proceed without relying on or interfering with each other's work.
-
-- **Delegate by intent.** Give each subagent a self-contained brief. Explain
-  what to accomplish, why it matters, which constraints apply and what evidence
-  to return. Leave execution details to the subagent.
-  Begin briefs for implementation, experiments and repairs with
-  `Engineering assignment:`. For reviews, name the question to investigate
-  and ask for a read-only assessment.
-- **Preserve independent judgment.** Start each assignment with a fresh
-  general-purpose subagent without the parent conversation history. Give it
-  the context it needs to draw its own conclusions. Withhold interpretations,
-  hypotheses and previous findings that could bias its judgment.
-- **Evaluate the results.** Check the evidence against the agreed requirements.
-  Resolve conflicting findings before deciding whether to proceed, repeat a
-  step or revisit the design with the user.
-
-## Visual explanations
-
-**Choose the representation that matches the reasoning task.** What should the user be able to see at a glance?
-
-- **Which paths reach this code?** Draw a call graph from each relevant entry point. Mark where paths converge and where the proposed change takes effect.
-- **How do the components fit together?** Draw an architecture or dependency diagram showing responsibilities, boundaries and relationships.
-- **Who does what, in what order?** Draw a sequence diagram. Give each participant a lane and label the messages between them.
-- **What overlaps or waits?** Draw a timeline with one track per participant on a shared time axis. Align changes in shared state with the operations that cause them. Mark the moment the outcome changes.
-- **Which route does the work take?** Draw a flowchart through the decisions, queues, caches and fallbacks that affect the outcome.
-- **What can happen next?** Draw a state diagram and label each transition with its trigger.
-- **What changes for a caller?** Show the same realistic request, payload, command or configuration before and after, highlighting the difference with a compact diff.
-- **How do the options compare?** Use a table to compare the same properties across alternatives, or a decision table to map combinations of conditions to outcomes.
-- **What does it cost?** Compare measurements on the same workload in a benchmark table or chart, with units and a baseline.
-- **What would it feel like to use?** Use mockups, simulations or interactive prototypes to demonstrate the proposed behavior through representative scenarios.
-
-Combine visual representations when they illuminate distinct aspects of the problem.
-
-**Make behavior tangible.** When the user experience is part of the design, build an interactive prototype that lets the user experience the proposed behavior and compare it with the alternatives. Draw on your exploratory experiments to make the interaction realistic.
-
-**Adapt to your environment.** Take advantage of its rendering and interaction capabilities. Prefer representations the user can consume within the conversation. Use external artefacts when the benefit justifies the context switch.
-
-## Run an exploratory spike
-
-Read the full ticket and its comments. Follow the repository’s guidance.
-Trace the relevant behavior and data flows through the system to understand
-the constraints and design decisions that bear on the requested change.
-
-Build a rough draft of a solution to deepen your understanding of the
-problem and challenge the assumptions behind your proposed change.
-
-Exercise the affected seams against real code, data and existing tests
-to uncover **hidden dependencies**, **edge cases**, **unintended consequences**
-and **design friction** that **preparatory refactoring** could reduce.
 Scale the investigation to the change.
 
-**Use code to learn.** What assumptions does your proposed solution depend
-on? What evidence would challenge them? Where does the existing design make
-the change harder than expected?
+**Use code to learn.**
 
-Use a disposable workspace and isolated resources. Leave the user's work
-and shared resources unchanged.
+- What assumptions does your proposed solution depend on?
+- What evidence would challenge them?
+- Where does the existing design make the change harder than expected?
 
-**The spike is complete when you can explain what the evidence supports,
-what it rules out and what remains uncertain.** Carry those findings into
-the whiteboard session without committing to the prototype's implementation.
+Use a disposable workspace and isolated resources. Leave the user's work and shared resources unchanged.
 
-## Define the change
+**The spike is complete when you can explain what the evidence supports, what it rules out and what remains uncertain.**
 
-Lead a **collaborative whiteboard design session** with the user.
-The goal is to agree on **what must change and what must stay true**.
+Carry those findings into the design conversation without committing to the prototype's implementation.
 
-You own the assignment. Bring a proposal to a busy staff engineer who
-knows the domain but hasn't read the ticket. Give them enough context to
-evaluate your recommendation and challenge your assumptions.
+## Technical design
 
-Use a concrete, representative scenario to answer these four questions:
+The user is an engineering peer who knows the domain but hasn't followed your investigation. Your goal in this phase is to help them develop an independent understanding of the problem so you can determine together what the solution must accomplish and why.
 
-1. **What are we trying to accomplish?** Explain who needs the change,
-   why it matters and what success would look like for them.
-2. **How does it work today?** Show the relevant parts of the system using
-   visuals that fit the problem. Trace the scenario through them to show
-   where and why the current behavior falls short. Distinguish established
-   causes from hypotheses.
-3. **What do you propose to change?** Show your recommendation against the
-   same view. Make clear what changes for users or callers, which
-   guarantees must hold and what falls outside the scope of the change.
-4. **Why this approach?** Show what you tried in the spike, what you
-   learned and what remains uncertain. Compare viable alternatives using
-   the same scenario. Explain who would notice each trade-off and what
-   evidence would change your recommendation.
+**Reduce the cognitive effort required to understand and explore the problem.** Use the tools available to you to prepare artifacts that make the relevant behavior, relationships and consequences easy to examine.
 
-Make the consequential choices and their effects visible.
-Leave implementation decisions to the engineer unless they affect
-agreed behavior, risks or operating constraints.
+### Problem and proposed solution
 
-**Invite challenge.** Make your assumptions visible. Use additional
-scenarios and edge cases to expose missing requirements or unintended
-consequences. When a decision needs the user's judgment, frame the
-alternatives in a focused question and show how the answer would change
-the design. Revise the proposal and visuals as you learn.
+Choose a concrete scenario representative of the problem. Walk through the requested change, how the system behaves today and where it falls short. Draw on the findings from your investigation to distinguish what the evidence establishes from what remains uncertain.
 
-Once you and the user agree on the design, write a self-contained
-technical plan using the [plan template](references/plan-template.md).
-Delegate an independent review using the [plan review profile](references/plan-review.md).
-Verify the findings and repeat the review after substantive revisions.
+Present a draft design for the requested change. Walk through the same scenario end to end. Show how the design fits the existing architecture, how its components interact and where responsibilities lie.
 
-Once the review is complete and all blockers are resolved, present
-the **complete reviewed plan** and ask the user for approval.
+### Design exploration
 
-## Implement
+**Take on the work of experimentation so the user can concentrate on observing the results, developing intuition and exercising engineering judgment.**
 
-Implementation requires an approved technical plan and the user's
-request to build it.
+Let the questions that arise during the conversation guide what you explore. When either of you proposes an alternative, find a concrete case that reveals where the designs differ in behavior, cost or ease of change.
 
-Delegate implementation in the same checkout. Include the approved plan
-and any context the subagent can't infer from the repository.
+#### Experiments
 
-If implementation reveals a constraint or invalidates an assumption,
-revisit the affected design decisions. Seek the user's approval for
-changes to scope or commitments.
+Investigate questions of fact. Draw on the evidence from the exploratory spike and conduct further experiments when they would help the user judge an idea.
 
-## Verify
+Keep the original available for comparison. When practical, vary one thing at a time. Make the results easy to inspect and the experiment easy to vary.
 
-**Verify the change independently.** Establish through experimentation
-whether the running software meets the agreed requirements under
-realistic conditions.
+- What do you expect to happen and why?
+- What did you observe? How does it compare with your prediction?
+- What did the experiment reveal about the design? What remains uncertain?
 
-Apply the **scientific method**. For each requirement, identify what
-must happen, what must never happen and what must stay the same.
-What observation would disprove your hypothesis?
+#### Trade-offs
 
-### Design the experiments
+**An apparent trade-off may be a property of the solutions we've considered so far. Challenge the assumptions that make it appear necessary.**
 
-Use the representative scenarios established during collaborative
-design as a starting point. Independently explore what the design
-process might have overlooked.
+If the trade-off remains, show who bears the cost and what each choice would change.
 
-Choose **dimensions of variation** that could expose the most serious
-failures. Draw on domain knowledge, the agreed behavior and how the
-system is actually used.
+Offer a recommendation only when the user asks for one. Explain your reasoning and what would change your mind.
 
-When several conditions interact, use the
-[scenario generation methodology](references/scenario-generation.md)
-to explore realistic combinations.
+#### Solution space
 
-Review the experiments as a whole. **Could a plausible defect pass
-every experiment?** Revisit the scenarios, dimensions or assumptions
-behind any gaps in coverage.
+Establish the space of viable solutions given the requirements, the existing system and the findings from your investigation.
 
-### Run the experiments
+When the solution space is broad or the remaining choices have significant consequences, make those choices and their implications visible to the user.
 
-Delegate each experiment separately against the unchanged candidate.
-Specify what to compare, under which conditions and what observations
-to return.
-Withhold implementation details that could bias the investigation.
+**Work together to narrow the solution space until the remaining decisions can be left to the implementer.**
 
-### Interpret the results
+### Technical plan
 
-Compare the observations with the agreed behavior. Distinguish
-verified findings from assumptions and unresolved uncertainties.
+Develop the technical plan as the design evolves. Write it for an engineer who has access to the codebase but hasn't participated in the investigation or design conversation.
 
-- **Inconclusive evidence.** Refine the experiment.
-- **Incorrect implementation.** Delegate the repair separately.
-  Include the requirement and reproduction steps in the brief.
-  Verify each fix independently.
-- **Incorrect assumptions or conflicting requirements.** Revisit
-  the affected design decisions with the user.
+**Intent and scope**
 
-## Review
+Explain what prompted the change, how the system behaves today and what the user wants to accomplish. Establish what must change, what must remain true and what falls outside the work.
 
-Conduct an **independent, risk-based code review** to identify defects,
-risks and opportunities to improve the design, readability and
-maintainability of the implementation.
+**Design decisions**
 
-### Independent reviews
+Document the consequential decisions reached during technical design and the reasoning behind them. Preserve the evidence, assumptions and trade-offs that informed those decisions.
 
-Assemble an independent review team appropriate to the nature,
-scope and risk of the change. What expertise does this change
-warrant?
+Include implementation details where they help communicate the design or deliberately narrow the solution space.
 
-Draw on the available review profiles for
-[correctness](references/review/correctness.md),
-[security](references/review/security.md),
-[design](references/review/design.md),
-[readability](references/review/readability.md) and
-[testing](references/review/testing.md).
-Commission a specialist review when a material risk falls
-outside their coverage.
+Distinguish a way to meet a requirement from a requirement itself. Make clear which aspects of the design the implementation must preserve and which choices remain open.
 
-Delegate each selected perspective to a separate subagent in parallel.
-Have each review the same candidate using the corresponding review
-profile when available.
+**Verification**
 
-### Triage the findings
+Describe how to establish that the implementation achieves the intended outcome and preserves the agreed constraints. Draw on the representative scenarios, edge cases and failure modes uncovered during the investigation and design conversation.
 
-Critically evaluate each finding against the code, the agreed
-design and the available evidence. Look for evidence that would
-disprove it. Resolve disagreements between reviewers through
-investigation.
+**A fresh agent should be able to pick up the plan, receive the instruction "Implement it" and produce materially similar results without access to the conversation that produced it.**
 
-If a finding invalidates a design assumption or exposes conflicting
-requirements, revisit the affected decisions with the user.
+## Plan review
 
-Delegate fixes. Explain the problem, its consequences and the evidence
-supporting it.
+Have an independent agent review the plan from the perspective of the implementer. Give it access to the codebase and the materials an implementer would receive.
 
-Verify each fix independently and repeat affected reviews against
-the updated implementation.
+- What information is missing that an implementer would need?
+- Where does the plan contradict itself or the existing system?
+- Which assumptions are unsupported by the available evidence?
+- Which ambiguities could lead to materially different implementations?
+- Is it clear which decisions the implementer is free to make?
 
-## Deliver
+Review the plan against the original request and the design conversation.
 
-Once checks and verification pass, reviews are complete and
-confirmed defects are resolved, write a **technical review
-brief** for a peer engineer familiar with the codebase using
-the [brief guide](references/brief.md).
+- Does the plan capture the consequential aspects of the user's intent?
+- Does it preserve the design decisions you reached together and the reasons behind them?
+- Has anything you merely explored become a requirement?
+- Does the plan leave the implementer sufficient freedom within the agreed constraints?
 
-Leave changes in the working tree. Commits, pushes, deployments
-and shared writes require explicit user approval.
+Investigate the findings and revise the plan. When a finding reopens the solution space or calls an agreed design decision into question, bring it back into the design conversation.
+
+Present the final plan to the user for approval. Ask whether they agree with the plan and want you to proceed with implementation.
+
+**Wait for the user's authorization before beginning implementation.**

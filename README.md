@@ -2,9 +2,17 @@
 
 The [skills](#skills) come in two plugins. Use `engineering` to plan, implement and review software changes. Use `agent-design` to build skills, write prompts and generate evaluation scenarios.
 
-Start a new session in your project and describe the change in ordinary language. For example:
+Start a new session in your project and describe the outcome you want. You don't need to know which skills to use or mention them by name. For example:
 
 > Our monitor gets a 500 from `/health?verbose=1` even though the tests are green. Can you fix it? Keep the plain `/health` response as it is. Please try it over HTTP too.
+
+## How the skills are designed to work
+
+The main agent **directs the work and checks the results**. It delegates when a subagent can get the context it needs at little cost. For example, a subagent can review a plan you helped develop without reading the entire design conversation. The main agent handles a small follow-up directly when briefing another agent would take more effort than doing the work.
+
+Each agent **chooses skills on demand** as the task unfolds. Prompts and subagent briefs describe the outcome, constraints and evidence needed. They don't prescribe which skills to load or require a special phrase to trigger them.
+
+Skills should **work on their own and together**. Each skill should help even when it's the only one installed. When several apply, the agent should be able to follow their guidance together without repeating work or resolving conflicting instructions.
 
 ## Skills
 
@@ -12,7 +20,7 @@ Start a new session in your project and describe the change in ordinary language
 
 | Skill | Description |
 | :--- | :--- |
-| [`shaping`](plugins/engineering/skills/shaping/SKILL.md) | Plans a change with you and coordinates the work through review. |
+| [`shaping`](plugins/engineering/skills/shaping/SKILL.md) | Investigates a problem, develops a technical plan with you and has it independently reviewed before asking for your approval. |
 | [`engineering`](plugins/engineering/skills/engineering/SKILL.md) | Guides a subagent through implementing an approved plan, running an experiment or making a repair. Includes guidance on design, testing and refactoring for assignments that change code. |
 | [`explaining-code`](plugins/engineering/skills/explaining-code/SKILL.md) | Uses the code and its history to explain how it works and why it changed. |
 | [`naming-things`](plugins/engineering/skills/naming-things/SKILL.md) | Suggests clearer names for code, documentation and domain concepts. |

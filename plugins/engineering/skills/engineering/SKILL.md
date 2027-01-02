@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: 'Guides a subagent through a delegated engineering assignment. Use for briefs that begin with "Engineering assignment:" and call for implementing an approved plan, running an experiment or making a repair.'
+description: Guides a subagent through a delegated engineering assignment. Use when the assignment calls for implementing an approved plan, running an experiment or making a repair.
 ---
 
 # Engineering
