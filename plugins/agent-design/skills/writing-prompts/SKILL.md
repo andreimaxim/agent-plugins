@@ -43,7 +43,8 @@ Supply the **context the agent can't infer**:
   to unfamiliar situations.
 
 Use **established terminology, practices and mental models** to
-draw on the agent's existing knowledge.
+draw on the agent's existing knowledge. Qualify them with the
+distinctions and expectations that matter in the current context.
 
 Omit information the agent already has and instructions the
 environment already enforces.
@@ -85,9 +86,9 @@ For each instruction, ask:
 
 For each idea, look for an **established concept** that captures it.
 Ask an agent in a **fresh context** to explain and apply the concept
-without seeing the original text. If its interpretation matches
-the intended meaning, replace the explanation with the concept.
-Otherwise, retain only the distinctions its interpretation misses.
+without seeing the original text. Compare its interpretation with
+the intended behavior. Use any gaps to refine how you qualify
+the concept.
 
 When a failure or review comment prompts a change, target the
 **underlying mistake across cases**. Imagine the incident never
